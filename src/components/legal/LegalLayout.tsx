@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import PageKicker from '../PageKicker';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CalendarDays, ChevronDown, Clock, Mail, type LucideIcon } from 'lucide-react';
 
@@ -125,10 +126,8 @@ export default function LegalLayout({
         />
 
         <div className="relative mx-auto max-w-[820px] px-4 pb-12 pt-14 text-center sm:px-6 sm:pb-14 sm:pt-16 lg:pt-20">
-          <div className="mb-4 flex items-center justify-center gap-2.5">
-            <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">{kicker}</span>
-            <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
+          <div className="mb-4 flex justify-center">
+            <PageKicker align="center">{kicker}</PageKicker>
           </div>
 
           <h1 className="font-serif font-normal text-[clamp(2rem,4.4vw,3.1rem)] leading-[1.12] tracking-[-0.02em] text-slate-900">

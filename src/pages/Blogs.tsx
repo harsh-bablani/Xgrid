@@ -3,6 +3,7 @@ import type { Brand } from '../types/blog';
 import { BLOG_CATEGORIES, brandDisplayTitle } from '../types/blog';
 import { useBlogPosts } from '../hooks/useBlogPosts';
 import SearchBar from '../components/SearchBar';
+import PageKicker from '../components/PageKicker';
 
 const CATEGORIES: { value: Brand | 'all'; title: string; subtitle?: string }[] = [
   { value: 'all', title: 'All' },
@@ -56,6 +57,9 @@ export default function Blogs() {
         }}
       >
         <div className="max-w-[720px] mx-auto px-5 sm:px-6">
+          <div className="mb-5 flex justify-center">
+            <PageKicker align="center">Insights</PageKicker>
+          </div>
           <h1
             className="font-serif text-[42px] sm:text-[52px] md:text-[64px] leading-none tracking-[-0.02em] text-[#0C69B6] uppercase"
             style={{ fontWeight: 500 }}

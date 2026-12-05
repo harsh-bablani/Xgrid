@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import PageKicker from '../components/PageKicker';
 import { MapPin, Phone, Mail, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzOCEjlBOkstShveVk9E_bDU2_99SmlC3UWznAlQ77v29jDH5UvNWngHTGqGHyPNc5_/exec';
@@ -68,12 +69,8 @@ export default function Contact() {
         <div className="pointer-events-none absolute -bottom-20 left-10 h-64 w-64 rounded-full bg-[#FF641F]/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-[720px] px-4 py-14 text-center sm:px-6 sm:py-16 lg:py-20">
-          <div className="mb-4 flex items-center justify-center gap-2.5">
-            <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">
-              Contact
-            </span>
-            <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
+          <div className="mb-4 flex justify-center">
+            <PageKicker align="center">Contact</PageKicker>
           </div>
 
           <h1 className="font-serif font-normal text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.15] tracking-[-0.02em] text-slate-900">
@@ -101,11 +98,8 @@ export default function Contact() {
                 }}
               >
                 <div>
-                  <div className="mb-4 flex items-center gap-2.5">
-                    <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">
-                      Enquiry
-                    </span>
+                  <div className="mb-4">
+                    <PageKicker>Enquiry</PageKicker>
                   </div>
                   <h2 className="font-serif font-normal text-[clamp(1.45rem,2.5vw,1.9rem)] leading-[1.2] tracking-[-0.02em] text-slate-900">
                     Send us a message
@@ -309,13 +303,9 @@ export default function Contact() {
       {/* Get in touch */}
       <section className="border-t border-slate-100 bg-white py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-3 flex items-center justify-center gap-2.5">
-            <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">
-              Get in touch
-            </span>
-            <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-          </div>
+          <div className="mb-3 flex justify-center">
+              <PageKicker align="center">Get in touch</PageKicker>
+            </div>
           <h2 className="font-serif font-normal text-[clamp(1.5rem,3vw,2.1rem)] tracking-[-0.02em] text-slate-900">
             Visit, call, or write to us
           </h2>

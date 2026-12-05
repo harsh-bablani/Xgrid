@@ -66,9 +66,9 @@ export function LiveLinkProvider({ children }: { children: ReactNode }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="border-b border-slate-100 bg-[#F7F9FC] px-5 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0C69B6]">
+              <span className="inline-flex items-center rounded-full border border-[#0C69B6]/40 bg-white px-3 py-1 text-[11px] font-medium text-[#0C69B6]">
                 Demo preview
-              </p>
+              </span>
               <h3 id="live-link-title" className="mt-1 font-serif text-[22px] text-slate-900">
                 Want to see more?
               </h3>

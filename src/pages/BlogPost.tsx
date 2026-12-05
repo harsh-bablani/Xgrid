@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useBlogPost, useBlogPostBySlug, useBlogPosts } from '../hooks/useBlogPosts';
 import BlogContentRenderer from '../components/BlogContentRenderer';
+import PageKicker from '../components/PageKicker';
 import SeoHead from '../components/SeoHead';
 import { blogPath, pickRelatedArticles } from '../lib/seo';
 import { brandDisplayTitle, type BlogContent, type Brand } from '../types/blog';
@@ -292,9 +293,9 @@ export default function BlogPost() {
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6] mb-2">
-                Keep reading
-              </p>
+              <div className="mb-2">
+                <PageKicker>Keep reading</PageKicker>
+              </div>
               <h2 className="font-serif font-normal text-[28px] sm:text-[34px] leading-[1.15] text-slate-900">
                 Related articles
               </h2>

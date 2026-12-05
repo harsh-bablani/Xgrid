@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import PageKicker from '../PageKicker';
 import { BrowserFrame, PhoneFrame } from './DeviceFrames';
 import DeviceExpandOverlay from './DeviceExpandOverlay';
 import { LiveLinkProvider } from './LiveLinkModal';
@@ -15,6 +16,10 @@ type Props = {
   title: ReactNode;
   description: string;
   points: string[];
+  /** Plain-language “who this is for” line. */
+  audience?: string;
+  /** Short tip under bullets — how to try the interactive demo. */
+  tryHint?: string;
   href?: string;
   hrefLabel?: string;
   tone?: 'light' | 'mist' | 'ink';
@@ -38,6 +43,8 @@ export default function ScrollDeviceStage({
   title,
   description,
   points,
+  audience,
+  tryHint,
   href,
   hrefLabel = 'Open live site',
   tone = 'light',
@@ -85,13 +92,11 @@ export default function ScrollDeviceStage({
       <section id={id} ref={sectionRef} className={`relative ${tones[tone]}`}>
         <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:px-8 lg:py-24">
           <div>
-            <p
-              className={`mb-4 text-[11px] font-semibold uppercase tracking-[0.18em] ${
-                dark ? 'text-[#FF8A4C]' : 'text-[#FF641F]'
-              }`}
-            >
-              {eyebrow}
-            </p>
+            <div className="mb-4">
+              <PageKicker tone={dark ? 'dark' : id === 'whatsapp' ? 'green' : 'orange'}>
+                {eyebrow}
+              </PageKicker>
+            </div>
             <h2 className="max-w-xl font-serif text-[clamp(1.9rem,3.4vw,2.85rem)] leading-[1.1] tracking-[-0.02em]">
               {title}
             </h2>
@@ -102,18 +107,61 @@ export default function ScrollDeviceStage({
             >
               {description}
             </p>
-            <ul className="mt-7 space-y-2.5">
-              {points.map((point) => (
-                <li key={point} className="flex items-start gap-2.5 text-[13px] leading-snug">
-                  <span
-                    className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
-                      dark ? 'bg-[#FF8A4C]' : 'bg-[#0C69B6]'
-                    }`}
-                  />
-                  <span className={dark ? 'text-slate-200' : 'text-slate-700'}>{point}</span>
-                </li>
-              ))}
-            </ul>
+
+            {audience ? (
+              <p
+                className={`mt-6 max-w-md text-[12px] leading-relaxed ${
+                  dark ? 'text-slate-400' : 'text-slate-500'
+                }`}
+              >
+                <span
+                  className={`font-semibold uppercase tracking-[0.12em] ${
+                    dark ? 'text-[#FF8A4C]' : 'text-[#0C69B6]'
+                  }`}
+                >
+                  Who it&apos;s for
+                </span>
+                <span className={`mt-1.5 block text-[13.5px] leading-relaxed ${dark ? 'text-slate-200' : 'text-slate-700'}`}>
+                  {audience}
+                </span>
+              </p>
+            ) : null}
+
+            <div className="mt-6">
+              <p
+                className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${
+                  dark ? 'text-[#FF8A4C]' : 'text-[#0C69B6]'
+                }`}
+              >
+                What you get
+              </p>
+              <ul className="mt-3 space-y-2.5">
+                {points.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5 text-[13px] leading-snug">
+                    <span
+                      className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                        dark ? 'bg-[#FF8A4C]' : 'bg-[#0C69B6]'
+                      }`}
+                    />
+                    <span className={dark ? 'text-slate-200' : 'text-slate-700'}>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {tryHint ? (
+              <p
+                className={`mt-5 max-w-md text-[12.5px] leading-relaxed ${
+                  dark ? 'text-slate-400' : 'text-slate-500'
+                }`}
+              >
+                <span className={`font-medium ${dark ? 'text-slate-200' : 'text-slate-700'}`}>
+                  Try the demo —{' '}
+                </span>
+                {tryHint}
+              </p>
+            ) : null}
+
             {href ? (
               <a
                 href={href}

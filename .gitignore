@@ -27,3 +27,11 @@ vite.config.ts.timestamp-*.mjs
 # Local reference clones (optional; not part of the app)
 _refs/
 
+
+# Oversized source archives (use compressed mp4s instead)
+public/testimonials/*.zip
+*.zip
+
+# Oversized source archives (use compressed mp4s instead)
+public/testimonials/*.zip
+*.zip

@@ -16,6 +16,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import PageKicker from '../components/PageKicker';
 
 function CountUp({
   end,
@@ -191,11 +192,8 @@ export default function About() {
 
         <div className="relative mx-auto grid max-w-[1100px] items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-20">
           <div>
-            <div className="mb-4 flex items-center gap-2.5">
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">
-                About SlateBiz
-              </span>
+            <div className="mb-4">
+              <PageKicker>About SlateBiz</PageKicker>
             </div>
 
             <h1 className="font-serif font-normal text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.15] tracking-[-0.02em] text-slate-900">
@@ -270,11 +268,8 @@ export default function About() {
             />
           </div>
           <div className="order-1 lg:order-2">
-            <div className="mb-3 flex items-center gap-2.5">
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">
-                Who we are
-              </span>
+            <div className="mb-3">
+              <PageKicker>Who we are</PageKicker>
             </div>
             <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.1rem)] leading-snug tracking-[-0.02em] text-slate-900">
               Industry ERPs, built in Jaipur with intent.
@@ -293,12 +288,8 @@ export default function About() {
       <section className="bg-[#F7F9FC] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-xl text-center">
-            <div className="mb-3 flex items-center justify-center gap-2.5">
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">
-                Why SlateBiz
-              </span>
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
+            <div className="mb-3 flex justify-center">
+              <PageKicker align="center">Why SlateBiz</PageKicker>
             </div>
             <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.1rem)] tracking-[-0.02em] text-slate-900">
               What sets us apart
@@ -329,12 +320,8 @@ export default function About() {
       <section className="border-b border-slate-100 bg-white py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-xl text-center">
-            <div className="mb-3 flex items-center justify-center gap-2.5">
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">
-                The founders
-              </span>
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
+            <div className="mb-3 flex justify-center">
+              <PageKicker align="center">The founders</PageKicker>
             </div>
             <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.1rem)] tracking-[-0.02em] text-slate-900">
               The people behind SlateBiz
@@ -385,12 +372,8 @@ export default function About() {
       <section className="bg-[#F7F9FC] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-xl text-center">
-            <div className="mb-3 flex items-center justify-center gap-2.5">
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">
-                Our team
-              </span>
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
+            <div className="mb-3 flex justify-center">
+              <PageKicker align="center">Our team</PageKicker>
             </div>
             <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.1rem)] tracking-[-0.02em] text-slate-900">
               Meet the team
@@ -428,12 +411,8 @@ export default function About() {
       <section className="border-b border-slate-100 bg-white py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-xl text-center">
-            <div className="mb-3 flex items-center justify-center gap-2.5">
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">
-                How we work
-              </span>
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
+            <div className="mb-3 flex justify-center">
+              <PageKicker align="center">How we work</PageKicker>
             </div>
             <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.1rem)] tracking-[-0.02em] text-slate-900">
               Our process

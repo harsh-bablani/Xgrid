@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import PageKicker from '../components/PageKicker';
 
 type FaqItem = {
   question: string;
@@ -147,13 +148,24 @@ export default function FAQ() {
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-gray-900 pb-16">
-      <section className="bg-gradient-to-r from-[#003B91] to-[#0071C5] text-white py-16 sm:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-[32px] sm:text-[44px] font-semibold mb-5 tracking-tight leading-tight">
-            Frequently Asked Questions
+      <section
+        className="relative overflow-hidden border-b border-slate-100 py-14 sm:py-16 lg:py-20"
+        style={{
+          background: 'linear-gradient(115deg, #E8F2FB 0%, #F7F8FC 45%, #FBEDE6 100%)',
+        }}
+      >
+        <div className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#0C69B6]/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 left-10 h-64 w-64 rounded-full bg-[#FF641F]/10 blur-3xl" />
+        <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <div className="mb-4 flex justify-center">
+            <PageKicker align="center">FAQ</PageKicker>
+          </div>
+          <h1 className="font-serif font-normal text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.15] tracking-[-0.02em] text-slate-900">
+            Frequently asked{' '}
+            <em className="mt-1 block font-serif italic text-[#0C69B6]">questions.</em>
           </h1>
-          <p className="text-[15px] sm:text-[17px] text-blue-100 max-w-2xl mx-auto leading-relaxed font-medium">
-            Find answers to common questions about our products, services, support, and partnerships.
+          <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-slate-600 sm:text-[15.5px]">
+            Find answers about our products, services, support, and partnerships.
           </p>
         </div>
       </section>

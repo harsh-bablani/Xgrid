@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import CompanyLogosSection from '../components/CompanyLogosSection';
+import PageKicker from '../components/PageKicker';
+import VideoTestimonials from '../components/VideoTestimonials';
 import { SLATEBIZ_HOME_FAQ } from '../data/slatebizHomeFaq';
 import { asset } from '../lib/asset';
 
@@ -468,100 +470,155 @@ function TechnicalSection() {
 }
 
 function ClientTestimonialsSection() {
-  const testimonials = [
+  // Text testimonials temporarily hidden — restore when ready.
+  // const testimonials = [
+  //   {
+  //     text: "From procurement to sales, everything is streamlined. Highly recommended for any growing jewellery business.",
+  //     name: "Kalpit Hissaria",
+  //     brand: "Hissaria Art Palace Pvt Ltd"
+  //   },
+  //   {
+  //     text: "The reporting features give us deep insights into our business performance. A must-have tool for modern jewellers.",
+  //     name: "Mudit Hissaria",
+  //     brand: "Hissaria Gems Private Limited",
+  //     logo: "/hissaria gems private limited.webp"
+  //   },
+  //   {
+  //     text: "JewelBiz is intuitive and powerful. It has significantly reduced our manual errors and improved operational efficiency.",
+  //     name: "Abhishek Jain",
+  //     brand: "BTR & SONS",
+  //     logo: "/BTR.webp"
+  //   },
+  //   {
+  //     text: "Security and reliability were our top priorities, and JewelBiz delivers on both fronts perfectly.",
+  //     name: "Manoj Bansal",
+  //     brand: "Mahalaxmi Refinery",
+  //     logo: "/Mahalaxmi.webp"
+  //   },
+  //   {
+  //     text: "JewelBiz has revolutionized our inventory tracking. The precision and ease of use are unmatched in the industry.",
+  //     name: "Rajesh Hissaria",
+  //     brand: "B.L.Hissaria Jewellers Pvt. Ltd.",
+  //     logo: "/b l hissaria jewellers.webp"
+  //   },
+  //   {
+  //     text: "Managing multiple branches has never been easier. Real-time data synchronization keeps us ahead of the competition.",
+  //     name: "Sandeep Hissaria",
+  //     brand: "B.L.Hissaria Jewellers Pvt. Ltd.",
+  //     logo: "/b l hissaria jewellers.webp"
+  //   },
+  //   {
+  //     text: "The karigar management module is a game-changer. We now have complete visibility over our gold wastage and job work.",
+  //     name: "Sachin Hissaria",
+  //     brand: "B.L.Hissaria Jewellers Pvt. Ltd.",
+  //     logo: "/b l hissaria jewellers.webp"
+  //   },
+  //   {
+  //     text: "Excellent support and a robust platform. It handles our complex billing requirements effortlessly.",
+  //     name: "Aditya Hissaria",
+  //     brand: "Hissaria Art Palace Pvt Ltd"
+  //   },
+  //   {
+  //     text: "Managing patient records, appointments, and pharmacy has become effortless. The CuraBiz platform truly understands the needs of an Ayurvedic practice.",
+  //     name: "Dr. Amit Sharma",
+  //     brand: "Bhagwati Ayurveda & Panchakarma Research Centre",
+  //     logo: "/Bhagwati Ayurveda & Panchakarma Research Centre.webp"
+  //   },
+  //   {
+  //     text: "From OPD to billing and discharge summaries, everything runs smoothly. It has greatly improved our hospital's day-to-day efficiency.",
+  //     name: "Dr. Saabram",
+  //     brand: "Parmeshwari Newborn & Children Hospital - Abohar",
+  //     logo: "/Parmeshwari Newborn & Children Hospital - Abohar.webp"
+  //   },
+  //   {
+  //     text: "Tracking candidates, clients, and placements is now incredibly simple. The team's support has been outstanding throughout our journey.",
+  //     name: "Ms. Preeti",
+  //     brand: "Skyy High Placement",
+  //     logo: "/Skyy High Placement.webp"
+  //   },
+  //   {
+  //     text: "Inventory, billing, and daily reports are all in one place now. Running our store has become much easier and faster than before.",
+  //     name: "Mr. Kanhaiya Lal",
+  //     brand: "Shiv General Store",
+  //     logo: "/Shiv General Store.webp"
+  //   }
+  // ];
+
+  const videoStories = [
     {
-      text: "From procurement to sales, everything is streamlined. Highly recommended for any growing jewellery business.",
-      name: "Kalpit Hissaria",
-      brand: "Hissaria Art Palace Pvt Ltd"
+      src: '/testimonials/JewelBiz_Testimonial_ShriRamChandra_Reel_v6.mp4',
+      name: 'Shri Ram Chandra',
+      designation: 'Proprietor',
+      brand: 'Jewellery retail',
+      logo: '/jewelbiz-logo.png',
+      quote:
+        'Clarity on stock, billing, and showroom work — built the way jewellers actually operate.',
     },
     {
-      text: "The reporting features give us deep insights into our business performance. A must-have tool for modern jewellers.",
-      name: "Mudit Hissaria",
-      brand: "Hissaria Gems Private Limited",
-      logo: "/hissaria gems private limited.webp"
+      src: '/testimonials/JewelBiz_Testimonial2_Reel_v2.mp4',
+      name: 'Showroom owner',
+      designation: 'Managing Director',
+      brand: 'Jewellery showroom',
+      logo: '/b l hissaria jewellers.webp',
+      quote:
+        'Inventory, billing, and reporting in one place — without settling for a generic ERP.',
     },
     {
-      text: "JewelBiz is intuitive and powerful. It has significantly reduced our manual errors and improved operational efficiency.",
-      name: "Abhishek Jain",
-      brand: "BTR & SONS",
-      logo: "/BTR.webp"
+      src: '/testimonials/JewelBiz_Testimonial5_Reel.mp4',
+      name: 'Retail partner',
+      designation: 'Operations Head',
+      brand: 'Jewellery retail',
+      logo: '/BTR.webp',
+      quote:
+        'Day-to-day showroom work finally feels organised — stock, bills, and teams in sync.',
     },
     {
-      text: "Security and reliability were our top priorities, and JewelBiz delivers on both fronts perfectly.",
-      name: "Manoj Bansal",
-      brand: "Mahalaxmi Refinery",
-      logo: "/Mahalaxmi.webp"
+      src: '/testimonials/JewelBiz_Testimonial6_Reel.mp4',
+      name: 'Jewellery house',
+      designation: 'Partner',
+      brand: 'Wholesale & retail',
+      logo: '/Mahalaxmi.webp',
+      quote:
+        'From the first demo to go-live, everything felt thoughtful and built for jewellers.',
     },
     {
-      text: "JewelBiz has revolutionized our inventory tracking. The precision and ease of use are unmatched in the industry.",
-      name: "Rajesh Hissaria",
-      brand: "B.L.Hissaria Jewellers Pvt. Ltd.",
-      logo: "/b l hissaria jewellers.webp"
+      src: '/testimonials/JewelBiz_Testimonial3_Reel.mp4',
+      name: 'JewelBiz client',
+      designation: 'Showroom walkthrough',
+      brand: 'Jewellery retail',
+      logo: '/hissaria gems private limited.webp',
+      quote:
+        'A connected system for jewellery operations — the difference is clear on the floor.',
+      orientation: 'landscape' as const,
     },
-    {
-      text: "Managing multiple branches has never been easier. Real-time data synchronization keeps us ahead of the competition.",
-      name: "Sandeep Hissaria",
-      brand: "B.L.Hissaria Jewellers Pvt. Ltd.",
-      logo: "/b l hissaria jewellers.webp"
-    },
-    {
-      text: "The karigar management module is a game-changer. We now have complete visibility over our gold wastage and job work.",
-      name: "Sachin Hissaria",
-      brand: "B.L.Hissaria Jewellers Pvt. Ltd.",
-      logo: "/b l hissaria jewellers.webp"
-    },
-    {
-      text: "Excellent support and a robust platform. It handles our complex billing requirements effortlessly.",
-      name: "Aditya Hissaria",
-      brand: "Hissaria Art Palace Pvt Ltd"
-    },
-    {
-      text: "Managing patient records, appointments, and pharmacy has become effortless. The CuraBiz platform truly understands the needs of an Ayurvedic practice.",
-      name: "Dr. Amit Sharma",
-      brand: "Bhagwati Ayurveda & Panchakarma Research Centre",
-      logo: "/Bhagwati Ayurveda & Panchakarma Research Centre.webp"
-    },
-    {
-      text: "From OPD to billing and discharge summaries, everything runs smoothly. It has greatly improved our hospital's day-to-day efficiency.",
-      name: "Dr. Saabram",
-      brand: "Parmeshwari Newborn & Children Hospital - Abohar",
-      logo: "/Parmeshwari Newborn & Children Hospital - Abohar.webp"
-    },
-    {
-      text: "Tracking candidates, clients, and placements is now incredibly simple. The team's support has been outstanding throughout our journey.",
-      name: "Ms. Preeti",
-      brand: "Skyy High Placement",
-      logo: "/Skyy High Placement.webp"
-    },
-    {
-      text: "Inventory, billing, and daily reports are all in one place now. Running our store has become much easier and faster than before.",
-      name: "Mr. Kanhaiya Lal",
-      brand: "Shiv General Store",
-      logo: "/Shiv General Store.webp"
-    }
   ];
 
   return (
     <section className="w-full bg-[#F7F7F5] pt-16 pb-20 overflow-hidden">
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <span className="inline-block mb-5 px-3 py-1.5 bg-white text-[#4B5563] text-[11px] font-medium tracking-wide rounded-full">
-            Client Testimonials
-          </span>
-          <h2 className="font-sans font-medium leading-[1.1] tracking-[-0.01em] text-[#171717]">
-            <span className="block text-[31px] whitespace-normal md:whitespace-nowrap">
+        <div className="text-center mb-12">
+          <div className="mb-5 flex justify-center">
+            <PageKicker align="center" tone="orange">
+              Client Testimonials
+            </PageKicker>
+          </div>
+          <h2 className="font-serif font-normal leading-[1.12] tracking-[-0.02em] text-[#171717]">
+            <span className="block text-[clamp(1.7rem,3vw,2.15rem)]">
               Businesses that refuse to
             </span>
-            <span className="block text-[29px] font-medium italic text-[#FF641F] whitespace-normal md:whitespace-nowrap">
+            <span className="mt-1 block text-[clamp(1.65rem,3vw,2.05rem)] italic text-[#FF641F]">
               settle for off-the-shelf.
             </span>
           </h2>
-          <p className="mt-5 text-[12px] leading-[1.6] text-[#4B5563] max-w-2xl mx-auto">
-            Jewellery showrooms and healthcare practices across India have moved from scattered notebooks and generic software to a single connected system.
+          <p className="mt-4 text-[14px] leading-[1.65] text-[#4B5563] max-w-xl mx-auto">
+            Real voices from jewellery showrooms — press play and hear the difference.
           </p>
         </div>
 
-        <div className="relative overflow-hidden">
+        <VideoTestimonials stories={videoStories} />
+
+        {/* Text testimonial marquee — commented out for now
+        <div className="relative overflow-hidden mt-14">
           <div className="testimonial-marquee gap-6 items-stretch">
             {testimonials.map((testimonial, index) => (
               <div
@@ -623,6 +680,7 @@ function ClientTestimonialsSection() {
             will-change: transform;
           }
         `}</style>
+        */}
       </div>
     </section>
   );

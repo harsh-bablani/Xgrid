@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import PageKicker from '../components/PageKicker';
 import {
   ArrowRight,
   Briefcase,
@@ -305,10 +306,8 @@ export default function Careers() {
       <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-9 text-center">
-            <div className="mb-3 flex items-center justify-center gap-2.5">
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">Why SlateBiz</span>
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
+            <div className="mb-3 flex justify-center">
+              <PageKicker align="center">Why SlateBiz</PageKicker>
             </div>
             <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.2rem)] leading-tight tracking-[-0.02em] text-slate-900">
               A place to <em className="italic text-[#FF641F]">learn by shipping.</em>
@@ -337,9 +336,8 @@ export default function Careers() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="mb-3 flex items-center gap-2.5">
-                <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">Open roles</span>
+              <div className="mb-3">
+                <PageKicker>Open roles</PageKicker>
               </div>
               <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.2rem)] leading-tight tracking-[-0.02em] text-slate-900">
                 Current openings
@@ -384,10 +382,8 @@ export default function Careers() {
       <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
-            <div className="mb-3 flex items-center justify-center gap-2.5">
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0C69B6]">How to apply</span>
-              <span className="h-0.5 w-7 rounded bg-[#0C69B6]" />
+            <div className="mb-3 flex justify-center">
+              <PageKicker align="center">How to apply</PageKicker>
             </div>
             <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.2rem)] leading-tight tracking-[-0.02em] text-slate-900">
               Three steps. <em className="italic text-[#FF641F]">That&apos;s it.</em>
