@@ -3,12 +3,12 @@ export const SLATEBIZ_HOME_FAQ = [
   {
     question: 'What does SlateBiz Softwares do?',
     answer:
-      'SlateBiz Softwares is an ERP software company in Jaipur. We build industry-specific ERP products — JewelBiz for jewellers, CuraBiz for clinics and hospitals, and RetailBiz for specialist retailers — plus implementation, data migration and support.',
+      'SlateBiz Softwares is an ERP software company in India. We build industry-specific ERP products — JewelBiz for jewellers, CuraBiz for clinics and hospitals, and RetailBiz for specialist retailers — plus implementation, data migration and support.',
   },
   {
     question: 'Where is SlateBiz based?',
     answer:
-      'SlateBiz Softwares is based in Jaipur, Rajasthan, and serves jewellers, hospitals and retailers across India with on-premise and cloud deployments.',
+      'SlateBiz Softwares is based in India and serves jewellers, hospitals and retailers across the country with on-premise and cloud deployments.',
   },
   {
     question: 'Which ERP products does SlateBiz offer?',

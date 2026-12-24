@@ -1,6 +1,6 @@
 # CuraBiz
 
-> CuraBiz is hospital management software for clinics, nursing homes and hospitals in India. It is a product of SlateBiz Softwares, Jaipur.
+> CuraBiz is hospital management software for clinics, nursing homes and hospitals in India. It is a product of SlateBiz Softwares.
 
 ## Pages
 - [CuraBiz](https://www.curabiz.in/): OPD, IPD, e-prescription, pharmacy, lab and billing

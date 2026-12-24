@@ -168,9 +168,9 @@ await writeFile(
   llmsTxt({
     title: 'SlateBiz Softwares',
     summary:
-      'SlateBiz Softwares is an ERP software company in Jaipur. It builds JewelBiz jewellery ERP, CuraBiz hospital software, and RetailBiz. Jewellery and hospital articles are published on this site.',
+      'SlateBiz Softwares is an ERP software company in India. It builds JewelBiz jewellery ERP, CuraBiz hospital software, and RetailBiz. Jewellery and hospital articles are published on this site.',
     pages: [
-      { title: 'Home', url: `${ORIGIN.slatebiz}/`, note: 'ERP software company in Jaipur' },
+      { title: 'Home', url: `${ORIGIN.slatebiz}/`, note: 'ERP software company in India' },
       { title: 'JewelBiz', url: `${ORIGIN.jewelbiz}/`, note: 'Jewellery ERP, GST billing, HUID, karigar and stock' },
       { title: 'CuraBiz', url: `${ORIGIN.curabiz}/`, note: 'Hospital management software for clinics and hospitals' },
       { title: 'Blog', url: `${ORIGIN.slatebiz}/blogs/`, note: 'Jewellery, hospital and retail guides' },
@@ -183,11 +183,11 @@ await writeFile(
   llmsTxt({
     title: 'JewelBiz',
     summary:
-      'JewelBiz is jewellery ERP and billing software for retail, wholesale and manufacturing jewellers in India. It is a product of SlateBiz Softwares, Jaipur. Guides are published on slatebiz.com.',
+      'JewelBiz is jewellery ERP and billing software for retail, wholesale and manufacturing jewellers in India. It is a product of SlateBiz Softwares. Guides are published on slatebiz.com.',
     pages: [
       { title: 'JewelBiz', url: `${ORIGIN.jewelbiz}/`, note: 'Jewellery software, GST billing, HUID, karigar job work and multi-branch stock' },
       { title: 'Jewellery guides', url: `${ORIGIN.slatebiz}/blogs/`, note: 'Billing, inventory, GST, karigar and showroom articles' },
-      { title: 'Book a demo', url: `${ORIGIN.slatebiz}/contact/`, note: '14-day trial and on-site setup from Jaipur' },
+      { title: 'Book a demo', url: `${ORIGIN.slatebiz}/contact/`, note: '14-day trial and guided setup in India' },
     ],
   })
 );
@@ -196,7 +196,7 @@ await writeFile(
   llmsTxt({
     title: 'CuraBiz',
     summary:
-      'CuraBiz is hospital management software for clinics, nursing homes and hospitals in India. It is a product of SlateBiz Softwares, Jaipur.',
+      'CuraBiz is hospital management software for clinics, nursing homes and hospitals in India. It is a product of SlateBiz Softwares.',
     pages: [
       { title: 'CuraBiz', url: `${ORIGIN.curabiz}/`, note: 'OPD, IPD, e-prescription, pharmacy, lab and billing' },
       { title: 'Hospital guides', url: `${ORIGIN.slatebiz}/blogs/`, note: 'HIMS, pharmacy and clinic articles' },

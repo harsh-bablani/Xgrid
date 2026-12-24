@@ -102,7 +102,7 @@ function faqFallback(input: string): string | null {
     return `Great — let’s set up a free demo. Which product are you evaluating: JewelBiz, CuraBiz or RetailBiz?`;
   }
   if (/(time|hour|open|close|timing)/.test(q)) {
-    return `Our Jaipur team is typically available Mon–Sat, 10:00 AM – 7:00 PM. For a callback, share your name and WhatsApp number.`;
+    return `Our India team is typically available Mon–Sat, 10:00 AM – 7:00 PM. For a callback, share your name and WhatsApp number.`;
   }
   if (/(address|where|location|office|jaipur)/.test(q)) {
     return `We’re at ${ADDRESS}. Phone ${PHONE_DISPLAY}.`;

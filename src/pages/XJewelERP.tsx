@@ -75,7 +75,7 @@ function HeroSection() {
             </h1>
 
             <p className="mx-auto mt-4 max-w-[36rem] text-[clamp(0.875rem,0.8rem+0.4vw,1.05rem)] leading-[1.65] text-[#0C69B6] sm:mt-5">
-              JewelBiz is jewellery software built in Jaipur for Indian jewellers — fine weight, purity,
+              JewelBiz is jewellery software built in India for Indian jewellers — fine weight, purity,
               Jangad, manufacturing, GST e-invoicing, and multi-branch stock on a single connected system.
               Not a generic ERP with jewellery labels.
             </p>
@@ -152,7 +152,7 @@ function HeroSection() {
                 maxWidth: '36rem',
               }}
             >
-              JewelBiz is jewellery software built in Jaipur for Indian jewellers — fine weight, purity,
+              JewelBiz is jewellery software built in India for Indian jewellers — fine weight, purity,
               Jangad, manufacturing, GST e-invoicing, and multi-branch stock on a single connected system.
               Not a generic ERP with jewellery labels.
             </p>
@@ -494,7 +494,7 @@ function FaqSection() {
             </span>
           </h2>
           <p className="mt-5 max-w-[420px] text-[14px] leading-[1.7] text-[#4B5563]">
-            Built and supported from Jaipur for jewellers across India. Still unsure?{' '}
+            Built and supported from India for jewellers across the country. Still unsure?{' '}
             <Link to="/contact/" className="font-medium text-[#0C69B6] underline-offset-4 hover:underline">
               Talk to our team
             </Link>

@@ -36,7 +36,6 @@ const targets = [
   { file: 'wa.png', maxWidth: 128, quality: 80 },
   { file: 'sumit-goyal.png', maxWidth: 600, quality: 75 },
   { file: 'Lokesh Sharma.png', maxWidth: 600, quality: 75 },
-  { file: 'Umang Garg.png', maxWidth: 600, quality: 75 },
   { file: 'Anil Chaudhary.png', maxWidth: 600, quality: 75 },
   { file: 'Kunal Mathur.png', maxWidth: 600, quality: 75 },
   { file: 'Urja Ramanandi.png', maxWidth: 600, quality: 75 },

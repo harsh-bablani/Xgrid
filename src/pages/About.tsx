@@ -134,22 +134,13 @@ const processSteps: { icon: LucideIcon; title: string; desc: string }[] = [
   },
 ];
 
-const founders = [
+const team: { name: string; role: string; image: string; linkedin?: string }[] = [
   {
     name: 'Lokesh Verma',
     role: 'Founder',
     image: '/Lokesh Sharma.webp',
     linkedin: 'https://www.linkedin.com/in/lokesh-verma01/',
   },
-  {
-    name: 'Umang Garg',
-    role: 'Co-Founder',
-    image: '/Umang Garg.webp',
-    linkedin: 'https://www.linkedin.com/in/garg-umang/',
-  },
-];
-
-const team = [
   {
     name: 'Sumit Goyal',
     role: 'Chartered Accountant',
@@ -197,16 +188,16 @@ export default function About() {
             </div>
 
             <h1 className="font-serif font-normal text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.15] tracking-[-0.02em] text-slate-900">
-              ERP software company in Jaipur
+              ERP software company in India
               <em className="mt-1 block font-serif italic text-[#0C69B6]">
-                for modern Indian businesses.
+                for modern businesses.
               </em>
             </h1>
 
             <p className="mt-4 max-w-[460px] text-[14.5px] leading-relaxed text-slate-600 sm:text-[15.5px]">
-              SlateBiz Softwares is an ERP software company in Jaipur building JewelBiz, CuraBiz
+              SlateBiz Softwares is an ERP software company in India building JewelBiz, CuraBiz
               and RetailBiz — scalable, secure platforms that simplify operations for jewellers,
-              hospitals and specialist retailers across India.
+              hospitals and specialist retailers across the country.
             </p>
 
             <div className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200/80 pt-6">
@@ -272,10 +263,10 @@ export default function About() {
               <PageKicker>Who we are</PageKicker>
             </div>
             <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.1rem)] leading-snug tracking-[-0.02em] text-slate-900">
-              Industry ERPs, built in Jaipur with intent.
+              Industry ERPs, built in India with intent.
             </h2>
             <p className="mt-4 text-[14.5px] leading-relaxed text-slate-600 sm:text-[15.5px]">
-              From our base in Jaipur, we specialize in industry-specific ERP systems — not generic
+              From our base in India, we specialize in industry-specific ERP systems — not generic
               platforms with a vertical skin. SlateBiz creates software ecosystems that help
               jewellers, hospitals and retailers streamline workflows, manage data intelligently,
               and make faster, smarter decisions.
@@ -316,60 +307,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* Founders */}
-      <section className="border-b border-slate-100 bg-white py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-xl text-center">
-            <div className="mb-3 flex justify-center">
-              <PageKicker align="center">The founders</PageKicker>
-            </div>
-            <h2 className="font-serif font-normal text-[clamp(1.6rem,3vw,2.1rem)] tracking-[-0.02em] text-slate-900">
-              The people behind SlateBiz
-            </h2>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-slate-500">
-              Building industry software with clarity, craft, and long-term vision.
-            </p>
-          </div>
-
-          <div className="mx-auto mt-10 grid max-w-[640px] grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
-            {founders.map((person) => (
-              <div key={person.name} className="group text-center">
-                <div className="mx-auto h-[220px] w-[220px] overflow-hidden rounded-full border-[4px] border-white bg-slate-50 shadow-[0_12px_32px_rgba(15,25,35,0.1)] ring-2 ring-[#0C69B6]/20 sm:h-[240px] sm:w-[240px]">
-                  <img
-                    src={person.image}
-                    alt={person.name}
-                    width={240}
-                    height={240}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <h3 className="mt-5 font-serif text-[18px] font-normal tracking-[-0.01em] text-slate-900">
-                  {person.name}
-                </h3>
-                <p className="mt-1 text-[12px] font-medium uppercase tracking-[0.08em] text-[#0C69B6]">
-                  {person.role}
-                </p>
-                {person.linkedin ? (
-                  <a
-                    href={person.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2.5 inline-flex text-slate-400 transition hover:text-[#0C69B6]"
-                    aria-label={`${person.name} on LinkedIn`}
-                  >
-                    <Linkedin className="h-4 w-4" />
-                  </a>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Team */}
-      <section className="bg-[#F7F9FC] py-14 sm:py-16 lg:py-20">
+      <section className="border-y border-slate-100 bg-white py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-xl text-center">
             <div className="mb-3 flex justify-center">
@@ -383,7 +322,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-5">
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6">
             {team.map((member) => (
               <div key={member.name} className="text-center">
                 <div className="mx-auto h-[120px] w-[120px] overflow-hidden rounded-full border-[3px] border-white bg-white shadow-[0_8px_24px_rgba(15,25,35,0.08)] ring-2 ring-slate-200/90 sm:h-[140px] sm:w-[140px]">
@@ -401,6 +340,17 @@ export default function About() {
                   {member.name}
                 </h3>
                 <p className="mt-0.5 text-[12px] leading-snug text-slate-500">{member.role}</p>
+                {member.linkedin ? (
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex text-slate-400 transition hover:text-[#0C69B6]"
+                    aria-label={`${member.name} on LinkedIn`}
+                  >
+                    <Linkedin className="h-4 w-4" />
+                  </a>
+                ) : null}
               </div>
             ))}
           </div>
@@ -408,7 +358,7 @@ export default function About() {
       </section>
 
       {/* Process */}
-      <section className="border-b border-slate-100 bg-white py-14 sm:py-16 lg:py-20">
+      <section className="bg-[#F7F9FC] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-xl text-center">
             <div className="mb-3 flex justify-center">
@@ -424,7 +374,7 @@ export default function About() {
 
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((step, index) => (
-              <div key={step.title} className="relative rounded-xl border border-slate-100 bg-[#F7F9FC] p-4 sm:p-5">
+              <div key={step.title} className="relative rounded-xl border border-slate-100 bg-white p-4 sm:p-5">
                 <span className="mb-3 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#0C69B6] text-[11px] font-semibold text-white">
                   {index + 1}
                 </span>

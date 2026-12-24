@@ -76,7 +76,7 @@ function faqFallback(input) {
     return `Great — let’s set up a free demo. Which product are you evaluating: JewelBiz, CuraBiz or RetailBiz?`;
   }
   if (/(time|hour|open|close|timing)/.test(q)) {
-    return `Our Jaipur team is typically available ${COMPANY.hours}. For a callback, share your name and WhatsApp number.`;
+    return `Our India team is typically available ${COMPANY.hours}. For a callback, share your name and WhatsApp number.`;
   }
   if (/(address|where|location|office|jaipur)/.test(q)) {
     return `We’re at ${COMPANY.address}. Phone ${COMPANY.phoneDisplay}.`;

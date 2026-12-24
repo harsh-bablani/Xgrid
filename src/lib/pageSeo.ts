@@ -48,24 +48,24 @@ const PRODUCT_INFO: Record<
 
 const PRODUCT_PAGE_SEO: Record<ProductSite, PageSeoConfig> = {
   jewelbiz: {
-    title: 'Jewellery Software in Jaipur | Jewellery ERP & Billing – JewelBiz',
+    title: 'Jewellery Software in India | Jewellery ERP & Billing – JewelBiz',
     description:
-      'Jewellery software in Jaipur for retail, wholesale and manufacturing — GST billing, HUID, karigar job work, stock and multi-branch. JewelBiz by SlateBiz.',
+      'Jewellery software in India for retail, wholesale and manufacturing — GST billing, HUID, karigar job work, stock and multi-branch. JewelBiz by SlateBiz.',
     image: PRODUCT_INFO.jewelbiz.image,
   },
   curabiz: {
     title: 'Hospital Management Software | HIMS for Clinics & Hospitals – CuraBiz',
     description:
-      'CuraBiz HIMS connects OPD, IPD, e-prescription, pharmacy, lab and billing on one patient record for clinics, nursing homes and hospitals. By SlateBiz, Jaipur.',
+      'CuraBiz HIMS connects OPD, IPD, e-prescription, pharmacy, lab and billing on one patient record for clinics, nursing homes and hospitals. By SlateBiz, India.',
     image: PRODUCT_INFO.curabiz.image,
   },
 };
 
 const PAGE_SEO: Record<string, PageSeoConfig> = {
   '/': {
-    title: 'ERP Software Company in Jaipur | SlateBiz Softwares',
+    title: 'ERP Software Company in India | SlateBiz Softwares',
     description:
-      'ERP software company in Jaipur building JewelBiz jewellery software, CuraBiz hospital management and RetailBiz retail ERP. Book a free demo or 14-day trial.',
+      'ERP software company in India building JewelBiz jewellery software, CuraBiz hospital management and RetailBiz retail ERP. Book a free demo or 14-day trial.',
   },
   '/products': {
     title: 'ERP Products – Jewellery, Hospital & Retail Software | SlateBiz',
@@ -77,22 +77,22 @@ const PAGE_SEO: Record<string, PageSeoConfig> = {
   '/services': {
     title: 'Websites, Apps, Chatbots & WhatsApp Automation | SlateBiz Services',
     description:
-      'SlateBiz builds hospital websites and apps, ecommerce and branding sites, chatbots, Aura Connect WhatsApp automation, plus ERP implementation from Jaipur.',
+      'SlateBiz builds hospital websites and apps, ecommerce and branding sites, chatbots, Aura Connect WhatsApp automation, plus ERP implementation in India.',
   },
   '/about-us/': {
-    title: 'About Us | ERP Software Company in Jaipur – SlateBiz Softwares',
+    title: 'About Us | ERP Software Company in India – SlateBiz Softwares',
     description:
-      'About SlateBiz Softwares — an ERP software company in Jaipur building JewelBiz, CuraBiz and RetailBiz for jewellers, hospitals and retailers across India.',
+      'About SlateBiz Softwares — an ERP software company in India building JewelBiz, CuraBiz and RetailBiz for jewellers, hospitals and retailers across the country.',
   },
   '/contact/': {
-    title: 'Contact SlateBiz – Book a Free ERP Demo | Jaipur',
+    title: 'Contact SlateBiz – Book a Free ERP Demo | India',
     description:
       'Talk to SlateBiz about JewelBiz, CuraBiz or RetailBiz. Book a free demo or 14-day trial. Call +91 92573 73668 or email info@slatebiz.com.',
   },
   '/retailbiz/': {
     title: 'Retail ERP & Billing Software for Specialised Retail – RetailBiz',
     description:
-      'RetailBiz retail ERP for specialised retailers — billing, barcode stock, purchase, GST and multi-store reporting in one system. By SlateBiz, Jaipur.',
+      'RetailBiz retail ERP for specialised retailers — billing, barcode stock, purchase, GST and multi-store reporting in one system. By SlateBiz, India.',
     noIndex: true,
   },
   '/blogs/': {
@@ -109,7 +109,7 @@ const PAGE_SEO: Record<string, PageSeoConfig> = {
     description: 'How SlateBiz Softwares collects, uses, protects and retains your information.',
   },
   '/careers': {
-    title: 'Careers at SlateBiz – Jobs in Jaipur & Remote',
+    title: 'Careers at SlateBiz – Jobs in India & Remote',
     description:
       'Join SlateBiz to build ERP software India’s businesses run on. Open roles in engineering, marketing, creative and business development — freshers welcome.',
   },
@@ -163,13 +163,11 @@ export function absoluteFor(pathname: string, asset: string): string {
 }
 
 const AREA_SERVED = [
-  { '@type': 'City', name: 'Jaipur' },
-  { '@type': 'State', name: 'Rajasthan' },
   { '@type': 'Country', name: 'India' },
 ];
 
 const COMPANY_DESCRIPTION =
-  'ERP software company in Jaipur building industry-specific ERP for jewellers, hospitals and specialist retailers across India.';
+  'ERP software company in India building industry-specific ERP for jewellers, hospitals and specialist retailers across the country.';
 
 function organizationNode() {
   return {

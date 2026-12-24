@@ -259,7 +259,7 @@ function HomePane({
 
       <div className="mt-3 grid grid-cols-2 gap-2.5">
         {[
-          ['15+', 'Years in Jaipur'],
+          ['15+', 'Years in India'],
           ['24×7', 'Emergency desk'],
         ].map(([value, label]) => (
           <div key={label} className="rounded-[18px] border border-[#E2E8F0] bg-white px-3.5 py-3">

@@ -1,9 +1,9 @@
 /** Shown on the JewelBiz page and mirrored into its FAQPage JSON-LD; keep both in sync by editing here only. */
 export const JEWELBIZ_FAQ: ReadonlyArray<{ question: string; answer: string }> = [
   {
-    question: 'What is the best jewellery software in Jaipur?',
+    question: 'What is the best jewellery software in India?',
     answer:
-      'JewelBiz is jewellery software built in Jaipur by SlateBiz Softwares for retail, wholesale and manufacturing jewellers. It handles fine-weight stock, purity, making charges, HUID, Jangad, karigar job work and GST billing in one system, and our team sets it up and trains your staff on-site in Jaipur.',
+      'JewelBiz is jewellery software built in India by SlateBiz Softwares for retail, wholesale and manufacturing jewellers. It handles fine-weight stock, purity, making charges, HUID, Jangad, karigar job work and GST billing in one system, and our team sets it up and trains your staff.',
   },
   {
     question: 'Does JewelBiz handle GST billing and HUID for jewellers?',

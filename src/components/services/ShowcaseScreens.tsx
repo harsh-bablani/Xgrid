@@ -84,7 +84,7 @@ export function HospitalDesktopScreen() {
             {nav}
             <div className="mt-auto max-w-[58%] pb-8 pt-10">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF8A4C]">
-                Private multi-specialty · Jaipur
+                Private multi-specialty · India
               </p>
               <h3 className="mt-2 font-serif text-[28px] font-semibold leading-[1.08] tracking-tight sm:text-[34px]">
                 One patient journey. Registration to discharge.
@@ -407,7 +407,7 @@ const CRM_LEADS = [
     ownerInitials: 'AI',
     lastSeen: '2 min ago',
     value: '₹1.8L',
-    city: 'Jaipur',
+    city: 'India',
     tags: ['Wedding', 'Bridal', 'Deposit-ready'],
     timeline: [
       { t: '2m', label: 'Inbound WhatsApp', detail: '“Do you have bridal sets under 2L?”' },
@@ -430,7 +430,7 @@ const CRM_LEADS = [
     ownerInitials: 'AR',
     lastSeen: '18 min ago',
     value: '₹45K',
-    city: 'Jaipur',
+    city: 'India',
     tags: ['Daily wear', 'Visit'],
     timeline: [
       { t: '18m', label: 'Asked gold rate', detail: '22K indicative shared via template' },
@@ -452,7 +452,7 @@ const CRM_LEADS = [
     ownerInitials: '—',
     lastSeen: '1 hr ago',
     value: '—',
-    city: 'Jaipur',
+    city: 'India',
     tags: ['Clinic', 'Broadcast'],
     timeline: [
       { t: '1h', label: 'Replied to campaign', detail: 'Interested in OPD reminders' },
@@ -817,7 +817,7 @@ const CHAT_REPLIES: Record<string, string> = {
   'Store timings':
     'We’re open Mon–Sat 11:00 AM – 8:00 PM, Sunday 11:00 AM – 6:00 PM. Walk-ins welcome.',
   Address:
-    'Visit us at our Jaipur showroom — full map and directions open on the live site.',
+    'Visit us at our showroom in India — full map and directions open on the live site.',
   'Gold rate':
     'Today’s indicative 22K rate is shown on the live site and updated by the team each morning.',
 };

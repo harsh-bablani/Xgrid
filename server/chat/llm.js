@@ -34,7 +34,7 @@ export function llmStatus() {
 }
 
 function systemPrompt(ctx) {
-  return `You are Slate, the warm professional assistant for ${COMPANY.name} (${COMPANY.shortName}) in Jaipur.
+  return `You are Slate, the warm professional assistant for ${COMPANY.name} (${COMPANY.shortName}) in India.
 
 Company facts (only use these; never invent prices or SLAs):
 - Products: ${COMPANY.products}
