@@ -3,7 +3,8 @@ import { asset } from '../lib/asset';
 
 export type VideoStory = {
   src: string;
-  name: string;
+  /** Business or person. Without it, the designation leads the panel. */
+  name?: string;
   brand: string;
   /** Role / designation shown in the feedback panel. */
   designation?: string;
@@ -138,7 +139,7 @@ function VideoStoryCard({
         <button
           type="button"
           onClick={togglePlay}
-          aria-label={playing ? `Pause ${story.name}` : `Play ${story.name}`}
+          aria-label={`${playing ? 'Pause' : 'Play'} ${story.name ?? story.brand}`}
           className="relative block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF641F] focus-visible:ring-inset"
         >
           <div className={isLandscape ? 'aspect-[16/10] w-full' : 'aspect-[9/16] w-full'}>
@@ -227,14 +228,14 @@ function FeedbackPanel({ story, index, total }: { story: VideoStory; index: numb
           </div>
         ) : (
           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#FFF1E8] text-[18px] font-semibold text-[#FF641F]">
-            {story.name.charAt(0)}
+            {(story.name ?? story.brand).charAt(0)}
           </div>
         )}
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold tracking-[-0.01em] text-[#171717]">
-            {story.name}
+            {story.name ?? story.designation ?? story.brand}
           </p>
-          {story.designation ? (
+          {story.name && story.designation ? (
             <p className="mt-0.5 truncate text-[13px] text-slate-600">{story.designation}</p>
           ) : null}
           <p className="mt-0.5 truncate text-[12px] text-slate-500">{story.brand}</p>
@@ -247,18 +248,26 @@ function FeedbackPanel({ story, index, total }: { story: VideoStory; index: numb
 export default function VideoTestimonials({ stories }: { stories: VideoStory[] }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
+  /** Clip picked by button, dot or play; holds until the visitor scrolls by hand. */
+  const pickedRef = useRef<number | null>(null);
+  const canPrev = active > 0;
+  const canNext = active < stories.length - 1;
 
   const syncScrollState = useCallback(() => {
     const el = scrollerRef.current;
-    if (!el) return;
+    if (!el || pickedRef.current !== null) return;
     const { scrollLeft, scrollWidth, clientWidth } = el;
-    setCanPrev(scrollLeft > 12);
-    setCanNext(scrollLeft + clientWidth < scrollWidth - 12);
-
     const slides = Array.from(el.children) as HTMLElement[];
     if (!slides.length) return;
+    // The first and last clips can't reach the centre on wider screens.
+    if (scrollLeft <= 12) {
+      setActive(0);
+      return;
+    }
+    if (scrollLeft + clientWidth >= scrollWidth - 12) {
+      setActive(slides.length - 1);
+      return;
+    }
     const mid = scrollLeft + clientWidth / 2;
     let best = 0;
     let bestDist = Infinity;
@@ -276,10 +285,16 @@ export default function VideoTestimonials({ stories }: { stories: VideoStory[] }
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;
+    const release = () => {
+      pickedRef.current = null;
+    };
+    const releaseOn = ['wheel', 'touchstart', 'pointerdown', 'focusin'] as const;
     syncScrollState();
+    releaseOn.forEach((type) => el.addEventListener(type, release, { passive: true }));
     el.addEventListener('scroll', syncScrollState, { passive: true });
     window.addEventListener('resize', syncScrollState);
     return () => {
+      releaseOn.forEach((type) => el.removeEventListener(type, release));
       el.removeEventListener('scroll', syncScrollState);
       window.removeEventListener('resize', syncScrollState);
     };
@@ -289,13 +304,12 @@ export default function VideoTestimonials({ stories }: { stories: VideoStory[] }
     const el = scrollerRef.current;
     const slide = el?.children[index] as HTMLElement | undefined;
     if (!el || !slide) return;
+    pickedRef.current = index;
+    setActive(index);
     const left = Math.max(0, slide.offsetLeft - Math.max(0, (el.clientWidth - slide.offsetWidth) / 2));
     // Skip no-op scrolls — smooth-scrolling the first clip into place was
     // racing play() and pausing via IntersectionObserver.
-    if (Math.abs(el.scrollLeft - left) < 4) {
-      setActive(index);
-      return;
-    }
+    if (Math.abs(el.scrollLeft - left) < 4) return;
     el.scrollTo({ left, behavior: 'smooth' });
   }, []);
 

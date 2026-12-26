@@ -715,6 +715,9 @@ export function AuraConnectScreen() {
       from: 'ai',
       text: 'Namaste! Welcome to our WhatsApp desk. I can help with catalogue, visits and orders — every chat syncs to your CRM.',
     },
+    { from: 'customer', text: AURA_REPLIES['Bridal under 2L'].user },
+    { from: 'ai', text: AURA_REPLIES['Bridal under 2L'].bot },
+    { from: 'system', text: AURA_REPLIES['Bridal under 2L'].note },
   ]);
 
   const send = (key: string) => {
@@ -831,6 +834,10 @@ export function ChatbotScreen() {
       from: 'bot',
       text: "Namaste! I'm Sunehri from B.L. Hissaria. I can answer quick questions — and if you're seriously looking for jewellery, I'll take a few details so our team can help.",
     },
+    { from: 'user', text: 'Store timings' },
+    { from: 'bot', text: CHAT_REPLIES['Store timings'] },
+    { from: 'user', text: 'I want to buy / visit' },
+    { from: 'bot', text: CHAT_REPLIES['I want to buy / visit'] },
   ]);
 
   const send = (q: string) => {

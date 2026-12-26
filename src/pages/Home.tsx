@@ -547,16 +547,14 @@ function ClientTestimonialsSection() {
   const videoStories = [
     {
       src: '/testimonials/JewelBiz_Testimonial_ShriRamChandra_Reel_v6.mp4',
-      name: 'Shri Ram Chandra',
-      designation: 'Proprietor',
+      name: 'Shree Ram Chandra Jewellers',
       brand: 'Jewellery retail',
-      logo: '/jewelbiz-logo.png',
+      logo: '/shree-ram-chandra-jewellers.webp',
       quote:
         'Clarity on stock, billing, and showroom work — built the way jewellers actually operate.',
     },
     {
       src: '/testimonials/JewelBiz_Testimonial2_Reel_v2.mp4',
-      name: 'Showroom owner',
       designation: 'Managing Director',
       brand: 'Jewellery showroom',
       logo: '/b l hissaria jewellers.webp',

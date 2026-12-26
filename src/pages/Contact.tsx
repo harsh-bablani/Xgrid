@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useLocation } from 'react-router-dom';
 import PageKicker from '../components/PageKicker';
 import { MapPin, Phone, Mail, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
@@ -10,15 +11,26 @@ const inputClass =
   'w-full min-h-[48px] rounded-[10px] border border-slate-200 bg-white px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0C69B6] focus:ring-2 focus:ring-[#0C69B6]/20';
 
 export default function Contact() {
+  // The services page hands over the visitor's brief this way, so it never appears in the URL.
+  const brief = (useLocation().state as { message?: string } | null)?.message ?? '';
   const [form, setForm] = useState({
     firstName: '',
     product: '',
     email: '',
     phone: '',
     company: '',
-    message: '',
+    message: brief,
   });
   const [status, setStatus] = useState<SubmitStatus>('idle');
+
+  // Arriving with a brief: go straight to the form, after ScrollToTop has run.
+  useEffect(() => {
+    if (!brief) return;
+    const frame = requestAnimationFrame(() =>
+      document.getElementById('contact-form')?.scrollIntoView(),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [brief]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
