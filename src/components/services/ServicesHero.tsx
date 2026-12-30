@@ -55,8 +55,8 @@ export default function ServicesHero() {
         </ul>
 
         <p className="mt-7 border-t border-slate-200 pt-4 text-[13.5px] leading-[1.6] text-slate-600">
-          We also set up JewelBiz, CuraBiz and RetailBiz for you, with data migration, staff training and
-          ongoing maintenance.
+          We also set up JewelBiz and CuraBiz for you, with data migration, staff training and ongoing
+          maintenance. RetailBiz is coming soon.
         </p>
       </div>
     </section>

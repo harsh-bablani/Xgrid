@@ -12,8 +12,8 @@ const productLogos = [
 const productLinks = [
   { to: '/jewelbiz/', title: 'JewelBiz', subtitle: 'Jewellery ERP' },
   { to: '/curabiz/', title: 'CuraBiz', subtitle: 'Hospital HMS' },
-  { to: '/retailbiz/', title: 'Specialized Retail', subtitle: 'RetailBiz ERP' },
-  { to: '/products', title: 'Custom ERP', subtitle: 'Built for your workflows' },
+  { to: '/retailbiz/', title: 'RetailBiz', subtitle: 'Retail ERP, coming soon' },
+  { to: '/products', title: 'All products', subtitle: 'Compare, or go custom' },
 ];
 
 export default function Header() {

@@ -350,33 +350,52 @@ export type RelatedCandidate = {
   readTime: string;
 };
 
+const topicWords = (article: RelatedCandidate): Set<string> =>
+  new Set(
+    `${article.title} ${article.description} ${article.focusKeyword || ''} ${(article.tags || []).join(' ')}`
+      .toLowerCase()
+      .match(/[a-z]{3,}/g) || []
+  );
+
+/**
+ * The closest articles by shared topic words, plus the next article of the same brand in
+ * slug order. That last one means every article is linked from at least one other.
+ */
 export function pickRelatedArticles(
   current: RelatedCandidate,
   pool: RelatedCandidate[],
   limit = 3
 ): RelatedCandidate[] {
-  const tags = new Set((current.tags || []).map((t) => t.toLowerCase()));
-  const focus = (current.focusKeyword || '').toLowerCase();
-  const category = current.categoryLabel.toLowerCase();
+  const sameBrand = pool.filter((p) => p.brand === current.brand);
+  const others = sameBrand.filter((p) => p.slug !== current.slug);
+  if (!others.length) return [];
 
-  return pool
-    .filter((p) => !(p.slug === current.slug && p.brand === current.brand))
-    .map((p) => {
-      let score = 0;
-      if (p.brand === current.brand) score += 3;
-      if (p.categoryLabel.toLowerCase() === category) score += 4;
-      for (const tag of p.tags || []) {
-        if (tags.has(tag.toLowerCase())) score += 2;
-      }
-      if (focus && `${p.title} ${p.description} ${p.focusKeyword || ''}`.toLowerCase().includes(focus)) {
-        score += 2;
-      }
-      return { post: p, score };
-    })
-    .sort((a, b) => b.score - a.score)
-    .filter((x, _, arr) => (arr.some((y) => y.score > 0) ? x.score > 0 : true))
-    .slice(0, limit)
-    .map((x) => x.post);
+  const words = new Map(sameBrand.map((p) => [p.slug, topicWords(p)]));
+  const usedBy = new Map<string, number>();
+  for (const set of words.values()) {
+    for (const word of set) usedBy.set(word, (usedBy.get(word) ?? 0) + 1);
+  }
+
+  const currentWords = topicWords(current);
+  const closeness = (article: RelatedCandidate) => {
+    const set = words.get(article.slug) ?? new Set<string>();
+    let score = 0;
+    for (const word of set) {
+      // Words most articles share ("jewellery", "the") count for almost nothing.
+      if (currentWords.has(word)) score += Math.log(sameBrand.length / (usedBy.get(word) ?? 1));
+    }
+    return score / Math.sqrt(set.size || 1);
+  };
+
+  const bySlug = [...others].sort((a, b) => (a.slug < b.slug ? -1 : 1));
+  const next = bySlug.find((p) => p.slug > current.slug) ?? bySlug[0];
+  const closest = others
+    .filter((p) => p.slug !== next.slug)
+    .map((article) => ({ article, score: closeness(article) }))
+    .sort((a, b) => b.score - a.score || (a.article.slug < b.article.slug ? -1 : 1))
+    .map((x) => x.article);
+
+  return [...closest.slice(0, limit - 1), next];
 }
 
 export function countInternalLinks(htmlOrText: string): number {

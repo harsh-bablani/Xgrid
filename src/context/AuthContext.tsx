@@ -73,7 +73,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [refreshApiHealth]);
 
   useEffect(() => {
-    return onUnauthorized(() => setUser(null));
+    const unsubscribe = onUnauthorized(() => setUser(null));
+    return () => {
+      unsubscribe();
+    };
   }, []);
 
   const signIn = async (

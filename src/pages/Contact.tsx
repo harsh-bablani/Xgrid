@@ -1,11 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import PageKicker from '../components/PageKicker';
+import { sendEnquiry, type SubmitStatus } from '../lib/enquiry';
 import { MapPin, Phone, Mail, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzOCEjlBOkstShveVk9E_bDU2_99SmlC3UWznAlQ77v29jDH5UvNWngHTGqGHyPNc5_/exec';
-
-type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 const inputClass =
   'w-full min-h-[48px] rounded-[10px] border border-slate-200 bg-white px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-[#0C69B6] focus:ring-2 focus:ring-[#0C69B6]/20';
@@ -41,25 +38,10 @@ export default function Contact() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.startsWith('PASTE_')) {
-      setStatus('error');
-      console.warn('Google Script URL not set in Contact.tsx');
-      return;
-    }
-
     setStatus('submitting');
 
     try {
-      const body = new URLSearchParams();
-      Object.entries(form).forEach(([k, v]) => body.append(k, v));
-
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
-      });
-
+      await sendEnquiry(form);
       setStatus('success');
       setForm({ firstName: '', product: '', email: '', phone: '', company: '', message: '' });
     } catch (err) {
@@ -242,7 +224,7 @@ export default function Contact() {
                         </option>
                         <option value="XCuraBiz HMS">CuraBiz</option>
                         <option value="XJewel ERP">JewelBiz</option>
-                        <option value="XRetail ERP">RetailBiz</option>
+                        <option value="XRetail ERP">RetailBiz (coming soon)</option>
                         <option value="Custom Solution">Custom Solution</option>
                         <option value="Other">Other</option>
                       </select>

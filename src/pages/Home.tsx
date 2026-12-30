@@ -5,6 +5,7 @@ import PageKicker from '../components/PageKicker';
 import VideoTestimonials from '../components/VideoTestimonials';
 import { SLATEBIZ_HOME_FAQ } from '../data/slatebizHomeFaq';
 import { asset } from '../lib/asset';
+import { sendEnquiry, type SubmitStatus } from '../lib/enquiry';
 
 export default function Home() {
   return (
@@ -47,9 +48,9 @@ function HeroSection() {
         </h1>
 
         <p className="mt-6 text-[17px] leading-[1.7] text-slate-600 max-w-3xl mx-auto">
-          SlateBiz Softwares is an ERP software company in India building JewelBiz, CuraBiz and
-          RetailBiz — purpose-built systems for jewellery, healthcare and specialist retail across
-          the country. Enterprise-grade, industry-specific, ready to go live.
+          SlateBiz Softwares is an ERP software company in India building JewelBiz for
+          jewellers and CuraBiz for hospitals, with RetailBiz for specialist retail coming soon —
+          purpose-built systems for businesses across the country. Enterprise-grade, industry-specific, ready to go live.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -189,10 +190,10 @@ function ProductsSection() {
     {
       id: 'retailbiz',
       title: 'RetailBiz ERP',
-      badge: null,
+      badge: 'Coming soon',
       tagline: "Built for your retail. Not adapted from someone else's.",
       description:
-        'Specialized ERP for retail verticals where generic software cannot be forced to fit. Built around your industry rules, compliance needs, and operational workflows.',
+        'We are building RetailBiz for specialist retailers where generic software does not fit — around your industry rules, compliance needs and daily workflows. It is not available yet; ask us to tell you when it launches.',
       tags: [
         'Specialized vertical ERP',
         'GST-compliant billing',
@@ -203,7 +204,7 @@ function ProductsSection() {
       image: asset('/retailbiz-home-section.webp'),
       imageAlt: 'RetailBiz ERP',
       link: '/retailbiz/',
-      linkText: 'Explore RetailBiz ERP',
+      linkText: 'See what’s coming',
       imageLeft: false,
     },
   ];
@@ -547,6 +548,7 @@ function ClientTestimonialsSection() {
   const videoStories = [
     {
       src: '/testimonials/JewelBiz_Testimonial_ShriRamChandra_Reel_v6.mp4',
+      poster: '/testimonials/JewelBiz_Testimonial_ShriRamChandra_Reel_v6.webp',
       name: 'Shree Ram Chandra Jewellers',
       brand: 'Jewellery retail',
       logo: '/shree-ram-chandra-jewellers.webp',
@@ -555,6 +557,7 @@ function ClientTestimonialsSection() {
     },
     {
       src: '/testimonials/JewelBiz_Testimonial2_Reel_v2.mp4',
+      poster: '/testimonials/JewelBiz_Testimonial2_Reel_v2.webp',
       designation: 'Managing Director',
       brand: 'Jewellery showroom',
       logo: '/b l hissaria jewellers.webp',
@@ -563,6 +566,7 @@ function ClientTestimonialsSection() {
     },
     {
       src: '/testimonials/JewelBiz_Testimonial5_Reel.mp4',
+      poster: '/testimonials/JewelBiz_Testimonial5_Reel.webp',
       name: 'Retail partner',
       designation: 'Operations Head',
       brand: 'Jewellery retail',
@@ -572,6 +576,7 @@ function ClientTestimonialsSection() {
     },
     {
       src: '/testimonials/JewelBiz_Testimonial6_Reel.mp4',
+      poster: '/testimonials/JewelBiz_Testimonial6_Reel.webp',
       name: 'Jewellery house',
       designation: 'Partner',
       brand: 'Wholesale & retail',
@@ -581,6 +586,7 @@ function ClientTestimonialsSection() {
     },
     {
       src: '/testimonials/JewelBiz_Testimonial3_Reel.mp4',
+      poster: '/testimonials/JewelBiz_Testimonial3_Reel.webp',
       name: 'JewelBiz client',
       designation: 'Showroom walkthrough',
       brand: 'Jewellery retail',
@@ -886,7 +892,7 @@ function StepsSection() {
               Three steps from today to live
             </h2>
             <p className="text-[14px] leading-[1.6] text-[#4B5563] mb-10">
-              You call us today. You&apos;re live tomorrow. Here is exactly how it works.
+              Once your data is moved in and your staff are trained, most teams go live within about 24 hours.
             </p>
 
             <div>
@@ -928,12 +934,6 @@ function StepsSection() {
 function FAQSection() {
   const faqs = SLATEBIZ_HOME_FAQ;
 
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   return (
     <section className="w-full bg-[#F7F7F5] py-20">
       <div className="max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-16">
@@ -955,27 +955,13 @@ function FAQSection() {
           </div>
 
           <div>
-            {faqs.map((faq, index) => (
+            {faqs.map((faq) => (
               <div
-                key={index}
+                key={faq.question}
                 className="border-b border-slate-200 py-5"
               >
-                <button
-                  className="flex items-start gap-4 w-full text-left"
-                  onClick={() => toggleFAQ(index)}
-                >
-                  <span className="text-[#4B5563] text-[18px] font-light w-4 flex-shrink-0">
-                    {openIndex === index ? '−' : '+'}
-                  </span>
-                  <span className="text-[15px] font-medium text-[#171717]">
-                    {faq.question}
-                  </span>
-                </button>
-                {openIndex === index && (
-                  <p className="mt-3 pl-8 text-[13px] leading-[1.6] text-[#4B5563]">
-                    {faq.answer}
-                  </p>
-                )}
+                <h3 className="font-sans text-[15px] font-medium text-[#171717]">{faq.question}</h3>
+                <p className="mt-2 max-w-[70ch] text-[14px] leading-[1.65] text-[#4B5563]">{faq.answer}</p>
               </div>
             ))}
           </div>
@@ -1034,7 +1020,16 @@ function QuickEnquiryPopup() {
     email: ''
   });
 
-  const products = ['JewelBiz', 'CuraBiz', 'Specialized Retail', 'Custom ERP'];
+  const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [needsProduct, setNeedsProduct] = useState(false);
+
+  // Values match the Contact form's, so both kinds of enquiry read the same to the team.
+  const products = [
+    { value: 'XJewel ERP', label: 'JewelBiz' },
+    { value: 'XCuraBiz HMS', label: 'CuraBiz' },
+    { value: 'XRetail ERP', label: 'RetailBiz (coming soon)' },
+    { value: 'Custom Solution', label: 'Custom ERP' },
+  ];
 
   useEffect(() => {
     const timer = setTimeout(() => setIsOpen(true), 15000);
@@ -1057,11 +1052,28 @@ function QuickEnquiryPopup() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.contact || !formData.product) return;
-    console.log('Quick enquiry:', formData);
-    setIsOpen(false);
+    if (status === 'submitting') return;
+    if (!formData.product) {
+      setNeedsProduct(true);
+      return;
+    }
+    setStatus('submitting');
+    try {
+      await sendEnquiry({
+        firstName: formData.name.trim(),
+        phone: formData.contact.trim(),
+        product: formData.product,
+        email: formData.email.trim(),
+        company: '',
+        message: 'Call-back request from the Home page pop-up',
+      });
+      setStatus('success');
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
+    }
   };
 
   if (!isOpen) return null;
@@ -1096,6 +1108,21 @@ function QuickEnquiryPopup() {
         <h2 id="quick-enquiry-title" className="text-[20px] sm:text-[22px] font-semibold text-slate-900 mb-1 pr-8">
           Talk to SlateBiz
         </h2>
+        {status === 'success' ? (
+          <div role="status">
+            <p className="mt-3 text-[15px] leading-[1.6] text-slate-700">
+              Thank you. We have your details and will call you back.
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="mt-6 w-full min-h-[48px] py-3 rounded-lg bg-[#FF641F] text-white text-[14px] font-semibold hover:bg-[#E55A18] transition-colors"
+            >
+              Close
+            </button>
+          </div>
+        ) : (
+        <>
         <p className="text-[13px] text-slate-500 mb-5 sm:mb-6">
           Name, number, and product — we&apos;ll call you back.
         </p>
@@ -1139,19 +1166,28 @@ function QuickEnquiryPopup() {
             <div className="grid grid-cols-2 gap-2 sm:gap-3">
               {products.map((product) => (
                 <button
-                  key={product}
+                  key={product.value}
                   type="button"
-                  onClick={() => handleChange('product', product)}
+                  aria-pressed={formData.product === product.value}
+                  onClick={() => {
+                    handleChange('product', product.value);
+                    setNeedsProduct(false);
+                  }}
                   className={`min-h-[48px] py-2.5 px-2 sm:px-3 rounded-lg border text-[12px] sm:text-[13px] font-medium transition-colors ${
-                    formData.product === product
+                    formData.product === product.value
                       ? 'bg-orange-50 border-[#FF641F] text-[#FF641F]'
                       : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                   }`}
                 >
-                  {product}
+                  {product.label}
                 </button>
               ))}
             </div>
+            {needsProduct ? (
+              <p role="alert" className="mt-2 text-[13px] text-red-700">
+                Choose a product so the right person calls you.
+              </p>
+            ) : null}
           </div>
 
           <div>
@@ -1170,11 +1206,21 @@ function QuickEnquiryPopup() {
           </div>
 
           <div className="pt-2 space-y-3 sticky bottom-0 bg-white pb-1">
+            {status === 'error' ? (
+              <p role="alert" className="text-[13px] leading-[1.5] text-red-700">
+                Your details didn’t go through. Check your connection and try again, or call{' '}
+                <a href="tel:+919257373668" className="font-semibold underline">
+                  +91 925 737 3668
+                </a>
+                .
+              </p>
+            ) : null}
             <button
               type="submit"
-              className="w-full min-h-[48px] py-3 rounded-lg bg-[#FF641F] text-white text-[14px] font-semibold hover:bg-[#E55A18] transition-colors"
+              disabled={status === 'submitting'}
+              className="disabled:opacity-60 w-full min-h-[48px] py-3 rounded-lg bg-[#FF641F] text-white text-[14px] font-semibold hover:bg-[#E55A18] transition-colors"
             >
-              Request a call
+              {status === 'submitting' ? 'Sending…' : 'Request a call'}
             </button>
             <button
               type="button"
@@ -1185,6 +1231,8 @@ function QuickEnquiryPopup() {
             </button>
           </div>
         </form>
+        </>
+        )}
       </div>
     </div>
   );

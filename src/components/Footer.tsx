@@ -1,3 +1,4 @@
+import { SOLUTIONS } from '../data/solutions';
 import { Link } from 'react-router-dom';
 import { Linkedin } from 'lucide-react';
 import { PRODUCT_DOMAINS } from '../lib/site';
@@ -57,7 +58,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/retailbiz/" className="hover:text-black transition-colors">
-                  RetailBiz
+                  RetailBiz (coming soon)
                 </Link>
               </li>
               <li>
@@ -65,6 +66,13 @@ export default function Footer() {
                   All Products
                 </Link>
               </li>
+              {SOLUTIONS.map((solution) => (
+                <li key={solution.id}>
+                  <Link to={`/${solution.id}`} className="hover:text-black transition-colors">
+                    {solution.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

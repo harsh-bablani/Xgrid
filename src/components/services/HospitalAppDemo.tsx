@@ -29,7 +29,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Vikram Malhotra',
     when: 'Mon · OPD',
     fee: '600',
-    photo: '/services/app/vikram.jpg',
+    photo: '/services/app/vikram.webp',
     bio: 'Leads adult medicine OPD for chronic and acute conditions, with clear treatment plans and practical follow-ups.',
   },
   {
@@ -38,7 +38,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Ishita Banerjee',
     when: 'Tue · OPD',
     fee: '500',
-    photo: '/services/app/ishita.jpg',
+    photo: '/services/app/ishita.webp',
     bio: 'Paediatric clinics with growth tracking, immunisation schedules and parent counselling.',
   },
   {
@@ -47,7 +47,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Manav Sharma',
     when: 'Wed · OPD',
     fee: '700',
-    photo: '/services/app/manav.jpg',
+    photo: '/services/app/manav.webp',
     bio: 'Joint pain, sports injuries and spine complaints, with rehab coordination.',
   },
   {
@@ -56,7 +56,7 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Rahul Mehta',
     when: 'Thu · OPD',
     fee: '800',
-    photo: '/services/app/rahul.jpg',
+    photo: '/services/app/rahul.webp',
     bio: 'Hypertension, ECG-supported evaluation and practical heart-risk counselling.',
   },
   {
@@ -65,17 +65,17 @@ const DOCTORS: Doctor[] = [
     name: 'Dr. Aisha Khan',
     when: 'Fri · OPD',
     fee: '650',
-    photo: '/services/app/aisha.jpg',
+    photo: '/services/app/aisha.webp',
     bio: 'Women’s health consultations, antenatal check-ups and PCOS-focused care.',
   },
 ];
 
 const DEPTS = [
-  { name: 'General Medicine', count: '2 on OPD', img: '/services/app/opd.jpg' },
-  { name: 'Paediatrics', count: '1 on OPD', img: '/services/app/lobby.jpg' },
-  { name: 'Orthopaedics', count: '1 on OPD', img: '/services/app/care.jpg' },
-  { name: 'Diagnostics & Lab', count: '2 on OPD', img: '/services/app/lab.jpg' },
-  { name: 'Pharmacy', count: 'In-house', img: '/services/app/pharmacy.jpg' },
+  { name: 'General Medicine', count: '2 on OPD', img: '/services/app/opd.webp' },
+  { name: 'Paediatrics', count: '1 on OPD', img: '/services/app/lobby.webp' },
+  { name: 'Orthopaedics', count: '1 on OPD', img: '/services/app/care.webp' },
+  { name: 'Diagnostics & Lab', count: '2 on OPD', img: '/services/app/lab.webp' },
+  { name: 'Pharmacy', count: 'In-house', img: '/services/app/pharmacy.webp' },
 ];
 
 /** Full in-page Curabiz patient app demo — Home / Appointments / Profile + booking. */
@@ -231,7 +231,7 @@ function HomePane({
 
       <div className="relative mt-3 overflow-hidden rounded-[28px]">
         <img
-          src={asset('/services/app/hero.jpg')}
+          src={asset('/services/app/hero.webp')}
           alt=""
           className="h-[168px] w-full object-cover object-center"
         />

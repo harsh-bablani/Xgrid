@@ -73,10 +73,14 @@ export default function IndustryPlan() {
           <div className="mt-1.5 flex flex-col gap-5 rounded-b-xl bg-[#0B1C2C] p-5 text-white sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
             <div>
               <p className="text-[16px] font-semibold leading-snug">
-                Underneath, {industry.erp.name} runs the business
+                {industry.erp.comingSoon
+                  ? `${industry.erp.name} is coming soon`
+                  : `Underneath, ${industry.erp.name} runs the business`}
               </p>
               <p className="mt-1.5 max-w-[62ch] text-[14px] leading-[1.6] text-slate-200">
-                {industry.erp.does}. We handle the setup, data migration, training and support.
+                {industry.erp.comingSoon
+                  ? `We’re building it to run the business underneath: ${industry.erp.does[0].toLowerCase()}${industry.erp.does.slice(1)}.`
+                  : `${industry.erp.does}. We handle the setup, data migration, training and support.`}
               </p>
             </div>
             <Link

@@ -1,6 +1,7 @@
 import { SITE_URL } from './seo';
 import { JEWELBIZ_FAQ } from '../data/jewelbizFaq';
 import { SLATEBIZ_HOME_FAQ } from '../data/slatebizHomeFaq';
+import { SOLUTIONS, solutionById } from '../data/solutions';
 import { PRODUCT_DOMAINS, productSite, type ProductSite } from './site';
 
 export type PageSeoConfig = {
@@ -65,14 +66,12 @@ const PAGE_SEO: Record<string, PageSeoConfig> = {
   '/': {
     title: 'ERP Software Company in India | SlateBiz Softwares',
     description:
-      'ERP software company in India building JewelBiz jewellery software, CuraBiz hospital management and RetailBiz retail ERP. Book a free demo or 14-day trial.',
+      'ERP software company in India building JewelBiz jewellery software and CuraBiz hospital management software. Book a free demo or 14-day trial.',
   },
   '/products': {
-    title: 'ERP Products – Jewellery, Hospital & Retail Software | SlateBiz',
+    title: 'ERP Products – Jewellery & Hospital Software | SlateBiz',
     description:
-      'Explore SlateBiz ERP products: JewelBiz for jewellers, CuraBiz for hospitals and clinics, RetailBiz for specialised retail, plus custom ERP for your workflows.',
-    // "Coming soon" placeholder; index once it has real content.
-    noIndex: true,
+      'Compare SlateBiz ERP products: JewelBiz for jewellers and CuraBiz for hospitals and clinics, plus custom ERP for your workflows. RetailBiz is coming soon.',
   },
   '/services': {
     title: 'Websites, Apps, Chatbots & WhatsApp Automation | SlateBiz Services',
@@ -82,17 +81,17 @@ const PAGE_SEO: Record<string, PageSeoConfig> = {
   '/about-us/': {
     title: 'About Us | ERP Software Company in India – SlateBiz Softwares',
     description:
-      'About SlateBiz Softwares — an ERP software company in India building JewelBiz, CuraBiz and RetailBiz for jewellers, hospitals and retailers across the country.',
+      'About SlateBiz Softwares — an ERP software company in India building JewelBiz for jewellers and CuraBiz for hospitals and clinics across the country.',
   },
   '/contact/': {
     title: 'Contact SlateBiz – Book a Free ERP Demo | India',
     description:
-      'Talk to SlateBiz about JewelBiz, CuraBiz or RetailBiz. Book a free demo or 14-day trial. Call +91 92573 73668 or email info@slatebiz.com.',
+      'Talk to SlateBiz about JewelBiz or CuraBiz. Book a free demo or 14-day trial. Call +91 92573 73668 or email info@slatebiz.com.',
   },
   '/retailbiz/': {
-    title: 'Retail ERP & Billing Software for Specialised Retail – RetailBiz',
+    title: 'RetailBiz – Retail ERP, Coming Soon | SlateBiz',
     description:
-      'RetailBiz retail ERP for specialised retailers — billing, barcode stock, purchase, GST and multi-store reporting in one system. By SlateBiz, India.',
+      'RetailBiz, a retail ERP for specialised retailers, is coming soon from SlateBiz: billing, barcode stock, purchase, GST and multi-store reporting.',
     noIndex: true,
   },
   '/blogs/': {
@@ -118,6 +117,8 @@ const PAGE_SEO: Record<string, PageSeoConfig> = {
     description: 'Answers to common questions about SlateBiz ERP software, pricing, deployment, training and support.',
   },
 };
+
+for (const solution of SOLUTIONS) PAGE_SEO[`/${solution.id}`] = solution.seo;
 
 const PRODUCT_PATHS: Record<string, ProductSite> = {
   '/jewelbiz/': 'jewelbiz',
@@ -272,6 +273,33 @@ export function jsonLdForPath(pathname: string): Record<string, unknown> | null 
               },
             ]
           : []),
+      ],
+    };
+  }
+
+  const solution = solutionById(path.slice(1));
+  if (solution) {
+    const url = `${SITE_URL}/${solution.id}`;
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        organizationNode(),
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Products', item: `${SITE_URL}/products` },
+            { '@type': 'ListItem', position: 2, name: solution.label, item: url },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          mainEntity: solution.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        },
       ],
     };
   }

@@ -1,6 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, ChevronUp } from 'lucide-react';
 import PageKicker from '../components/PageKicker';
 
 type FaqItem = {
@@ -27,7 +26,7 @@ const faqs: FaqItem[] = [
   {
     question: 'How quickly can you start a new project?',
     answer:
-      'Initiate your project with ease. Schedule a complimentary consultation through our website. We prioritize prompt communication and will respond within 2-3 business hours to discuss your project confidentially.',
+      'Initiate your project with ease. Schedule a complimentary consultation through our website. We prioritize prompt communication and will respond within 48 hours to discuss your project confidentially.',
   },
   {
     question: 'Do you offer refunds?',
@@ -39,7 +38,7 @@ const faqs: FaqItem[] = [
     answer: (
       <>
         You can request a demo by filling out the demo request form on our website.{' '}
-        <Link to="/contact" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+        <Link to="/contact" className="text-[#0C69B6] font-semibold hover:underline">
           Let&apos;s talk form
         </Link>
       </>
@@ -75,7 +74,7 @@ const faqs: FaqItem[] = [
         </p>
         <p>
           Submit a form to{' '}
-          <Link to="/contact" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+          <Link to="/contact" className="text-[#0C69B6] font-semibold hover:underline">
             book a demo slot
           </Link>
           .
@@ -140,12 +139,6 @@ function FaqAnswer({ children }: { children: ReactNode }) {
 }
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   return (
     <div className="min-h-screen bg-[#F8F9FA] dark:bg-gray-900 pb-16">
       <section
@@ -172,32 +165,19 @@ export default function FAQ() {
 
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="space-y-3">
-          {faqs.map((faq, index) => (
+          {faqs.map((faq) => (
             <div
               key={faq.question}
-              className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden"
+              className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm px-6 py-5"
             >
-              <button
-                type="button"
-                onClick={() => toggleFAQ(index)}
-                className="w-full px-6 py-5 text-left flex items-start justify-between gap-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
-              >
-                <span className="font-semibold text-gray-900 dark:text-white text-[15px] sm:text-base leading-snug">
-                  {faq.question}
-                </span>
-                {openIndex === index ? (
-                  <ChevronUp className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                ) : (
-                  <ChevronDown className="w-5 h-5 text-gray-400 shrink-0 mt-0.5" />
-                )}
-              </button>
-              {openIndex === index && (
-                <div className="px-6 pb-5 border-t border-gray-100 dark:border-gray-700 pt-4">
-                  <FaqAnswer>
-                    {typeof faq.answer === 'string' ? <p>{faq.answer}</p> : faq.answer}
-                  </FaqAnswer>
-                </div>
-              )}
+              <h2 className="font-sans font-semibold text-gray-900 dark:text-white text-[15px] sm:text-base leading-snug">
+                {faq.question}
+              </h2>
+              <div className="mt-2.5">
+                <FaqAnswer>
+                  {typeof faq.answer === 'string' ? <p>{faq.answer}</p> : faq.answer}
+                </FaqAnswer>
+              </div>
             </div>
           ))}
         </div>
@@ -208,7 +188,7 @@ export default function FAQ() {
           </p>
           <Link
             to="/contact"
-            className="inline-block px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[13px] tracking-widest uppercase rounded-lg shadow-md shadow-indigo-200/50 dark:shadow-none transition-all"
+            className="inline-block px-8 py-3.5 bg-[#0C69B6] hover:bg-[#095390] text-white font-semibold text-[13px] tracking-widest uppercase rounded-lg transition-all"
           >
             Contact Us
           </Link>

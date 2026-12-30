@@ -15,12 +15,12 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/:page(products|services|retailbiz)",
+      "source": "/retailbiz",
       "has": [{ "type": "host", "value": "(www\\.)?slatebiz\\.com" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
-      "source": "/:page(products|services|retailbiz)/",
+      "source": "/retailbiz/",
       "has": [{ "type": "host", "value": "(www\\.)?slatebiz\\.com" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
@@ -187,12 +187,12 @@
       "destination": "/_pages/slatebiz/index.html"
     },
     {
-      "source": "/:page(products|services|about-us|contact|retailbiz|blogs|terms-of-use|privacy-policy|careers|faq)",
+      "source": "/:page(products|services|jewellery-billing-software|jewellery-accounting-software|jewellery-erp-software|opd-management-software|about-us|contact|retailbiz|blogs|terms-of-use|privacy-policy|careers|faq)",
       "has": [{ "type": "host", "value": "(www\\.)?slatebiz\\.com" }],
       "destination": "/_pages/slatebiz/:page.html"
     },
     {
-      "source": "/:page(products|services|about-us|contact|retailbiz|blogs|terms-of-use|privacy-policy|careers|faq)/",
+      "source": "/:page(products|services|jewellery-billing-software|jewellery-accounting-software|jewellery-erp-software|opd-management-software|about-us|contact|retailbiz|blogs|terms-of-use|privacy-policy|careers|faq)/",
       "has": [{ "type": "host", "value": "(www\\.)?slatebiz\\.com" }],
       "destination": "/_pages/slatebiz/:page.html"
     },

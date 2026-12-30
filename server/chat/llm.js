@@ -14,7 +14,7 @@ export const COMPANY = {
   email: 'info@slatebiz.com',
   address: 'DH-079, 1st Floor, Ansal Sushant City-1, Kalwar Road, Jaipur, Rajasthan 303706',
   hours: 'Monday–Saturday, 10:00 AM – 7:00 PM',
-  products: 'JewelBiz (jewellery ERP), CuraBiz (hospital/clinic HIMS), RetailBiz (retail ERP)',
+  products: 'JewelBiz (jewellery ERP), CuraBiz (hospital/clinic HIMS), RetailBiz (retail ERP — coming soon, not available yet: never offer a demo or trial of it)',
   services: 'hospital websites & apps, ecommerce/branding sites, on-site chatbots, ERP implementation',
 };
 

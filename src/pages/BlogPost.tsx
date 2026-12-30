@@ -5,6 +5,7 @@ import { useBlogPost, useBlogPostBySlug, useBlogPosts } from '../hooks/useBlogPo
 import BlogContentRenderer from '../components/BlogContentRenderer';
 import PageKicker from '../components/PageKicker';
 import SeoHead from '../components/SeoHead';
+import { softwareForArticle } from '../lib/articleSoftware';
 import { blogPath, pickRelatedArticles } from '../lib/seo';
 import { brandDisplayTitle, type BlogContent, type Brand } from '../types/blog';
 
@@ -143,6 +144,8 @@ export default function BlogPost() {
     );
   }
 
+  const software = softwareForArticle(post.brand, post.slug);
+
   return (
     <div className="min-h-screen bg-white">
       <SeoHead
@@ -230,7 +233,7 @@ export default function BlogPost() {
       {/* Article body */}
       {post.content && post.content.length > 0 ? (
         <article className="pt-10 md:pt-14">
-          <BlogContentRenderer content={post.content} />
+          <BlogContentRenderer content={post.content} software={software} />
         </article>
       ) : (
         <section className="py-16">

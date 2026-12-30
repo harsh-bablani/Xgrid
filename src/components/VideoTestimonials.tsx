@@ -149,7 +149,7 @@ function VideoStoryCard({
               src={asset(story.src)}
               poster={story.poster ? asset(story.poster) : undefined}
               playsInline
-              preload="metadata"
+              preload={story.poster ? 'none' : 'metadata'}
               muted={muted}
               loop
               onEnded={() => setPlaying(false)}

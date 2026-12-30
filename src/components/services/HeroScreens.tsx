@@ -139,7 +139,7 @@ function BookingApp() {
         Book a visit
       </text>
       <g clipPath="url(#hs-doctor)">
-        <Photo src="/services/app/ishita.jpg" x={16} y={54} w={62} h={70} align="xMidYMin" />
+        <Photo src="/services/app/ishita.webp" x={16} y={54} w={62} h={70} align="xMidYMin" />
       </g>
       <text x="90" y="74" fontSize="13" fontWeight="600" fill="#0B1C2C">
         Dr. Ishita Banerjee

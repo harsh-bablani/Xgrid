@@ -117,7 +117,7 @@ export type Industry = {
   brief: string;
   /** null means this one is rarely needed in the industry. */
   gets: Record<ServiceId, string | null>;
-  erp: { name: string; does: string; href: string };
+  erp: { name: string; does: string; href: string; comingSoon?: boolean };
 };
 
 export const INDUSTRIES: Industry[] = [
@@ -168,6 +168,7 @@ export const INDUSTRIES: Industry[] = [
     },
     erp: {
       name: 'RetailBiz',
+      comingSoon: true,
       does: 'Billing, barcode stock, purchase, GST and multi-store reporting',
       href: '/retailbiz/',
     },
@@ -207,7 +208,7 @@ export const INCLUDED = [
 ];
 
 export const EXTRAS = [
-  'JewelBiz, CuraBiz or RetailBiz go-live',
+  'JewelBiz or CuraBiz go-live',
   'Data migration',
   'Ongoing maintenance',
 ];
@@ -216,10 +217,10 @@ export const SERVICES_FAQ = [
   {
     question: 'Do you only work with jewellery and hospitals?',
     answer:
-      'Those are our deepest industries, along with specialist retail, because we also make JewelBiz, CuraBiz and RetailBiz. We can still build digital projects for related businesses, so tell us what you need.',
+      'Those are our deepest industries, along with specialist retail, because we also make JewelBiz and CuraBiz, with RetailBiz coming soon. We can still build digital projects for related businesses, so tell us what you need.',
   },
   {
-    question: 'Is this separate from JewelBiz, CuraBiz and RetailBiz?',
+    question: 'Is this separate from JewelBiz and CuraBiz?',
     answer:
       'Yes. Our ERPs run your operations. The services here face your customers: websites, apps, chatbots and WhatsApp. Many clients use both.',
   },

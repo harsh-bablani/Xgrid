@@ -37,7 +37,7 @@ export default function SiteChatbot() {
     {
       id: 'welcome',
       role: 'bot',
-      text: 'Namaste! I’m SlateBiz AI. Ask about JewelBiz, CuraBiz, RetailBiz, demos, pricing — or leave details and our team will follow up.',
+      text: 'Namaste! I’m SlateBiz AI. Ask about JewelBiz, CuraBiz, demos, pricing — or leave details and our team will follow up.',
     },
   ]);
   const [lead, setLead] = useState<LeadDraft>(emptyLead());
@@ -87,11 +87,11 @@ export default function SiteChatbot() {
       setLead(res.lead);
       setIntent(res.intent);
       setStep(res.step);
-      const nextHistory: ChatTurn[] = [
-        ...prior,
+      const turns: ChatTurn[] = [
         { role: 'user', content: text },
         { role: 'assistant', content: res.reply },
-      ].slice(-24);
+      ];
+      const nextHistory = [...prior, ...turns].slice(-24);
       setHistory(nextHistory);
       setMessages((m) => [...m, { id: uid(), role: 'bot', text: res.reply }]);
       setTyping(false);
@@ -231,7 +231,7 @@ export default function SiteChatbot() {
           </svg>
         ) : (
           <img
-            src={asset('/services/slatebiz-ai-round.png')}
+            src={asset('/services/slatebiz-ai-round.webp')}
             alt=""
             className="h-full w-full object-cover"
           />

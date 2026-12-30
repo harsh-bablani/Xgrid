@@ -36,6 +36,6 @@ export function validateImageFile(file: File, kind: ImageKind): ImageValidationR
   return { valid: true };
 }
 
-export function formatImageHint(_kind: ImageKind): string {
+export function formatImageHint(): string {
   return 'JPG, PNG, or WebP · max 5 MB · or paste an image path below';
 }

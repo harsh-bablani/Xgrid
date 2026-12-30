@@ -128,12 +128,12 @@ export function HospitalDesktopScreen() {
                 </h3>
                 <div className="mt-4 grid grid-cols-3 gap-3">
                   {[
-                    ['General Medicine', '/services/app/opd.jpg'],
-                    ['Diagnostics & Lab', '/services/app/lab.jpg'],
-                    ['Pharmacy', '/services/app/pharmacy.jpg'],
-                    ['Orthopaedics', '/services/app/care.jpg'],
-                    ['Paediatrics', '/services/app/lobby.jpg'],
-                    ['IPD wards', '/services/app/ipd.jpg'],
+                    ['General Medicine', '/services/app/opd.webp'],
+                    ['Diagnostics & Lab', '/services/app/lab.webp'],
+                    ['Pharmacy', '/services/app/pharmacy.webp'],
+                    ['Orthopaedics', '/services/app/care.webp'],
+                    ['Paediatrics', '/services/app/lobby.webp'],
+                    ['IPD wards', '/services/app/ipd.webp'],
                   ].map(([name, img]) => (
                     <button
                       key={name}
@@ -159,10 +159,10 @@ export function HospitalDesktopScreen() {
                 </h3>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   {[
-                    ['Dr. Vikram Malhotra', 'General Medicine', '/services/app/vikram.jpg'],
-                    ['Dr. Ishita Banerjee', 'Paediatrics', '/services/app/ishita.jpg'],
-                    ['Dr. Manav Sharma', 'Orthopaedics', '/services/app/manav.jpg'],
-                    ['Dr. Rahul Mehta', 'Cardiology', '/services/app/rahul.jpg'],
+                    ['Dr. Vikram Malhotra', 'General Medicine', '/services/app/vikram.webp'],
+                    ['Dr. Ishita Banerjee', 'Paediatrics', '/services/app/ishita.webp'],
+                    ['Dr. Manav Sharma', 'Orthopaedics', '/services/app/manav.webp'],
+                    ['Dr. Rahul Mehta', 'Cardiology', '/services/app/rahul.webp'],
                   ].map(([name, role, img]) => (
                     <button
                       key={name}

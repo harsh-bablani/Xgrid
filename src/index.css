@@ -271,6 +271,51 @@
   font-weight: 600;
 }
 
+/* Software box inside jewellery and hospital articles */
+.blog-html-content .article-software {
+  margin: 2.25rem 0;
+  padding: 1.25rem 1.4rem;
+  background: #f5f9fd;
+  border: 1px solid #d5e5f3;
+  border-radius: 0.75rem;
+}
+.blog-html-content .article-software p {
+  margin: 0.35rem 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  text-align: left;
+}
+.blog-html-content .article-software .article-software-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0b1c2c;
+}
+.blog-html-content .article-software .article-software-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.85rem;
+}
+.blog-html-content .article-software a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.blog-html-content .article-software .article-software-main {
+  padding: 0 1.1rem;
+  border-radius: 0.5rem;
+  background: #0c69b6;
+  color: #fff;
+  text-decoration: none;
+}
+.blog-html-content .article-software .article-software-main:hover {
+  background: #095390;
+}
+
 /* Comparison / data tables in blog HTML */
 .blog-html-content {
   overflow-x: auto;

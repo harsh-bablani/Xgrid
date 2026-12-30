@@ -84,7 +84,7 @@ export function extractPhone(text: string): string | undefined {
 function faqFallback(input: string): string | null {
   const q = input.toLowerCase();
   if (/(hello|hi|hey|namaste)/.test(q)) {
-    return `Namaste! I’m Slate from SlateBiz Softwares. I can help with JewelBiz, CuraBiz, RetailBiz, demos, pricing direction, or how to reach the team.`;
+    return `Namaste! I’m Slate from SlateBiz Softwares. I can help with JewelBiz, CuraBiz, demos, pricing direction, or how to reach the team.`;
   }
   if (/(jewelbiz|jewellery\s*erp|jewelry\s*erp)/.test(q)) {
     return `JewelBiz is our jewellery ERP for retail, wholesale and karigar ops — fine weight, purity, Jangad, GST e-invoicing and multi-branch stock. Want a demo walkthrough?`;
@@ -93,13 +93,13 @@ function faqFallback(input: string): string | null {
     return `CuraBiz is our hospital / clinic HIMS — OPD, IPD, pharmacy, labs and patient communication. I can help you book a product demo.`;
   }
   if (/(retailbiz|retail\s*erp)/.test(q)) {
-    return `RetailBiz is built for specialist retail operations. Tell me your category and I’ll point you to the right demo.`;
+    return `RetailBiz, our ERP for specialist retail, is coming soon — it isn’t available yet. Share your name and WhatsApp number and we’ll tell you when it launches.`;
   }
   if (/(price|pricing|cost|how\s*much|quote)/.test(q)) {
     return `Pricing depends on modules, branches and go-live scope. Share which product you need and a rough timeline — or book a free demo and we’ll size it properly.`;
   }
   if (/(demo|trial|book)/.test(q)) {
-    return `Great — let’s set up a free demo. Which product are you evaluating: JewelBiz, CuraBiz or RetailBiz?`;
+    return `Great — let’s set up a free demo. Which product are you evaluating: JewelBiz or CuraBiz?`;
   }
   if (/(time|hour|open|close|timing)/.test(q)) {
     return `Our India team is typically available Mon–Sat, 10:00 AM – 7:00 PM. For a callback, share your name and WhatsApp number.`;
@@ -119,7 +119,7 @@ function faqFallback(input: string): string | null {
 function promptFor(step: FlowStep): string {
   switch (step) {
     case 'interest':
-      return 'Which product fits you best — JewelBiz, CuraBiz, RetailBiz, or a custom website / app?';
+      return 'Which product fits you best — JewelBiz, CuraBiz, RetailBiz (coming soon), or a custom website / app?';
     case 'timeline':
       return 'When are you hoping to go live or see a demo — this week, this month, or later?';
     case 'name':
@@ -145,8 +145,8 @@ export function handleSlateChat(input: {
   step: FlowStep;
 }): ChatResponse {
   const text = input.message.trim();
-  let lead = { ...input.lead, notes: [...input.lead.notes] };
-  let intent = scoreMessage(text, input.intent);
+  const lead = { ...input.lead, notes: [...input.lead.notes] };
+  const intent = scoreMessage(text, input.intent);
   let step = input.step;
 
   const phone = extractPhone(text);

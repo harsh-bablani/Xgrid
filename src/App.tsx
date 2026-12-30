@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { SOLUTIONS } from './data/solutions';
 import { isProductionHost, PRODUCT_DOMAINS, productSite, type ProductSite } from './lib/site';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -11,6 +12,8 @@ import NotFound from './pages/NotFound';
 
 const Home = lazy(() => import('./pages/Home'));
 const Products = lazy(() => import('./pages/Products'));
+const SolutionPage = lazy(() => import('./pages/SolutionPage'));
+
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const XJewelERP = lazy(() => import('./pages/XJewelERP'));
@@ -71,6 +74,9 @@ function MainSite() {
             <Route path="/" element={<SiteHome />} />
             <Route path="/products" element={<Products />} />
             <Route path="/services" element={<Services />} />
+            {SOLUTIONS.map((s) => (
+              <Route key={s.id} path={`/${s.id}`} element={<SolutionPage solution={s} />} />
+            ))}
             <Route path="/about-us/" element={<About />} />
             <Route path="/contact/" element={<Contact />} />
             <Route path="/jewelbiz/" element={<ProductRoute product="jewelbiz"><XJewelERP /></ProductRoute>} />

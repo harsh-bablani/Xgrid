@@ -16,12 +16,17 @@ const ORIGIN = {
   curabiz: 'https://www.curabiz.in',
 };
 
-/** Indexable SlateBiz pages. Placeholder routes (products, retailbiz) stay out. */
+/** Indexable SlateBiz pages. The retailbiz placeholder stays out. */
 const SLATEBIZ_PATHS = [
   '/',
   '/about-us/',
   '/contact/',
   '/services',
+  '/products',
+  '/jewellery-billing-software',
+  '/jewellery-accounting-software',
+  '/jewellery-erp-software',
+  '/opd-management-software',
   '/blogs/',
   '/terms-of-use',
   '/privacy-policy/',
@@ -168,11 +173,16 @@ await writeFile(
   llmsTxt({
     title: 'SlateBiz Softwares',
     summary:
-      'SlateBiz Softwares is an ERP software company in India. It builds JewelBiz jewellery ERP, CuraBiz hospital software, and RetailBiz. Jewellery and hospital articles are published on this site.',
+      'SlateBiz Softwares is an ERP software company in India. It builds JewelBiz jewellery ERP, and CuraBiz hospital software; RetailBiz retail ERP is coming soon. Jewellery and hospital articles are published on this site.',
     pages: [
       { title: 'Home', url: `${ORIGIN.slatebiz}/`, note: 'ERP software company in India' },
       { title: 'JewelBiz', url: `${ORIGIN.jewelbiz}/`, note: 'Jewellery ERP, GST billing, HUID, karigar and stock' },
       { title: 'CuraBiz', url: `${ORIGIN.curabiz}/`, note: 'Hospital management software for clinics and hospitals' },
+      { title: 'Products', url: `${ORIGIN.slatebiz}/products`, note: 'JewelBiz, CuraBiz and custom ERP side by side' },
+      { title: 'Jewellery billing software', url: `${ORIGIN.slatebiz}/jewellery-billing-software`, note: 'Counter billing, old gold, GST e-invoice and HUID' },
+      { title: 'Jewellery accounting software', url: `${ORIGIN.slatebiz}/jewellery-accounting-software`, note: 'Ledgers, TDS, bank settlement and year end' },
+      { title: 'Jewellery ERP software', url: `${ORIGIN.slatebiz}/jewellery-erp-software`, note: 'Karigar job work, stock, branches and accounts' },
+      { title: 'OPD management software', url: `${ORIGIN.slatebiz}/opd-management-software`, note: 'Tokens, doctor queues, e-prescription and billing' },
       { title: 'Blog', url: `${ORIGIN.slatebiz}/blogs/`, note: 'Jewellery, hospital and retail guides' },
       { title: 'Contact', url: `${ORIGIN.slatebiz}/contact/`, note: 'Book a demo or 14-day trial' },
     ],

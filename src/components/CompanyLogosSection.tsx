@@ -12,6 +12,10 @@ const DEFAULT_LOGOS = [
   '/Shiv General Store.webp',
 ];
 
+/** The file names are the client names. */
+const logoName = (src: string) =>
+  src.replace(/^\//, '').replace(/(-v\d+)?\.\w+$/, '');
+
 type CompanyLogosSectionProps = {
   logos?: string[];
   className?: string;
@@ -35,7 +39,7 @@ export default function CompanyLogosSection({
             >
               <img
                 src={asset(src)}
-                alt="Client logo"
+                alt={logoName(src)}
                 loading="lazy"
                 decoding="async"
                 width={256}
@@ -53,7 +57,7 @@ export default function CompanyLogosSection({
             >
               <img
                 src={asset(src)}
-                alt="Client logo"
+                alt=""
                 loading="lazy"
                 decoding="async"
                 width={256}

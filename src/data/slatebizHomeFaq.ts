@@ -3,7 +3,7 @@ export const SLATEBIZ_HOME_FAQ = [
   {
     question: 'What does SlateBiz Softwares do?',
     answer:
-      'SlateBiz Softwares is an ERP software company in India. We build industry-specific ERP products — JewelBiz for jewellers, CuraBiz for clinics and hospitals, and RetailBiz for specialist retailers — plus implementation, data migration and support.',
+      'SlateBiz Softwares is an ERP software company in India. We build industry-specific ERP products — JewelBiz for jewellers and CuraBiz for clinics and hospitals, with RetailBiz for specialist retailers coming soon — plus implementation, data migration and support.',
   },
   {
     question: 'Where is SlateBiz based?',
@@ -13,7 +13,7 @@ export const SLATEBIZ_HOME_FAQ = [
   {
     question: 'Which ERP products does SlateBiz offer?',
     answer:
-      'JewelBiz covers jewellery billing, HUID, karigar job work and multi-branch stock. CuraBiz is hospital management software for OPD, IPD, pharmacy and billing. RetailBiz is ERP for specialised retail verticals.',
+      'JewelBiz covers jewellery billing, HUID, karigar job work and multi-branch stock. CuraBiz is hospital management software for OPD, IPD, pharmacy and billing. RetailBiz, an ERP for specialised retail, is coming soon.',
   },
   {
     question: 'How quickly can we go live?',

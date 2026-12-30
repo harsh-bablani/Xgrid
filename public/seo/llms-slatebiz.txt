@@ -1,10 +1,15 @@
 # SlateBiz Softwares
 
-> SlateBiz Softwares is an ERP software company in India. It builds JewelBiz jewellery ERP, CuraBiz hospital software, and RetailBiz. Jewellery and hospital articles are published on this site.
+> SlateBiz Softwares is an ERP software company in India. It builds JewelBiz jewellery ERP, and CuraBiz hospital software; RetailBiz retail ERP is coming soon. Jewellery and hospital articles are published on this site.
 
 ## Pages
 - [Home](https://www.slatebiz.com/): ERP software company in India
 - [JewelBiz](https://www.jewelbiz.in/): Jewellery ERP, GST billing, HUID, karigar and stock
 - [CuraBiz](https://www.curabiz.in/): Hospital management software for clinics and hospitals
+- [Products](https://www.slatebiz.com/products): JewelBiz, CuraBiz and custom ERP side by side
+- [Jewellery billing software](https://www.slatebiz.com/jewellery-billing-software): Counter billing, old gold, GST e-invoice and HUID
+- [Jewellery accounting software](https://www.slatebiz.com/jewellery-accounting-software): Ledgers, TDS, bank settlement and year end
+- [Jewellery ERP software](https://www.slatebiz.com/jewellery-erp-software): Karigar job work, stock, branches and accounts
+- [OPD management software](https://www.slatebiz.com/opd-management-software): Tokens, doctor queues, e-prescription and billing
 - [Blog](https://www.slatebiz.com/blogs/): Jewellery, hospital and retail guides
 - [Contact](https://www.slatebiz.com/contact/): Book a demo or 14-day trial

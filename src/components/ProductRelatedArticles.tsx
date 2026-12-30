@@ -37,6 +37,12 @@ const SECTION_COPY: Record<
     description:
       'Tips on POS, inventory, GST billing, and multi-store retail — built for specialist retailers and chains.',
   },
+  custom: {
+    theme: 'blue',
+    headingLine1: 'Custom software insights',
+    headingLine2: 'from the SlateBiz team.',
+    description: 'Articles on planning, building and running software made around your business.',
+  },
 };
 
 const THEME_STYLES: Record<ProductTheme, { accent: string; link: string }> = {

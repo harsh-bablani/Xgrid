@@ -195,9 +195,9 @@ export default function About() {
             </h1>
 
             <p className="mt-4 max-w-[460px] text-[14.5px] leading-relaxed text-slate-600 sm:text-[15.5px]">
-              SlateBiz Softwares is an ERP software company in India building JewelBiz, CuraBiz
-              and RetailBiz — scalable, secure platforms that simplify operations for jewellers,
-              hospitals and specialist retailers across the country.
+              SlateBiz Softwares is an ERP software company in India building JewelBiz for
+              jewellers and CuraBiz for hospitals — scalable, secure platforms that simplify
+              operations across the country. RetailBiz, for specialist retailers, is coming soon.
             </p>
 
             <div className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200/80 pt-6">

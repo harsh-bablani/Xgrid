@@ -1,4 +1,4 @@
-import { StrictMode, Component, type ReactNode, type ErrorInfo } from 'react';
+import { StrictMode, Component, type ReactNode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import App from './App.tsx';
@@ -43,7 +43,7 @@ class ChunkLoadBoundary extends Component<{ children: ReactNode }, { failed: boo
     return { failed: isChunkLoadError(error) };
   }
 
-  componentDidCatch(error: Error, _info: ErrorInfo) {
+  componentDidCatch(error: Error) {
     if (isChunkLoadError(error)) reloadOnceForStaleChunks();
   }
 

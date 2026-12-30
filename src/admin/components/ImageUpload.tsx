@@ -68,7 +68,7 @@ export default function ImageUpload({ label, kind, value, onChange }: Props) {
   return (
     <div>
       <label className="block text-sm font-medium text-slate-700 mb-1.5">{label}</label>
-      <p className="text-xs text-slate-400 mb-3">{formatImageHint(kind)}</p>
+      <p className="text-xs text-slate-400 mb-3">{formatImageHint()}</p>
 
       <input
         id={inputId}

@@ -6,6 +6,7 @@ import { resolveMediaUrl } from '../lib/media';
 import BlogSectionHeader from './blog/BlogSectionHeader';
 import BlogFAQItem from './blog/BlogFAQItem';
 import { blogPath } from '../lib/seo';
+import { insertSoftwareBox, type ArticleSoftware } from '../lib/articleSoftware';
 
 const paragraphClass = 'text-slate-600 leading-[1.85] text-[15.5px] md:text-[16.5px] text-justify';
 const paragraphSmClass = 'text-slate-600 leading-[1.85] text-[15.5px] text-justify';
@@ -18,7 +19,7 @@ const RETIRED_PATHS: Record<string, string> = {
   '/abdm-compliant-hospital-software': 'https://www.curabiz.in/',
   '/nabh-compliant-hospital-management-software': 'https://www.curabiz.in/',
   '/e-prescription-software': 'https://www.curabiz.in/',
-  '/opd-ipd-management-software': 'https://www.curabiz.in/',
+  '/opd-ipd-management-software': '/opd-management-software',
   '/hospital-billing-software': 'https://www.curabiz.in/',
   '/clinic-management-software': 'https://www.curabiz.in/',
   '/doctor-appointment-scheduling-software': 'https://www.curabiz.in/',
@@ -43,9 +44,10 @@ function normalizeBlogHtml(html: string): string {
   return next;
 }
 
-function BlogHtmlBody({ html }: { html: string }) {
+function BlogHtmlBody({ html, software }: { html: string; software?: ArticleSoftware | null }) {
   const navigate = useNavigate();
-  const normalized = normalizeBlogHtml(html);
+  const clean = normalizeBlogHtml(html);
+  const normalized = software ? insertSoftwareBox(clean, software) : clean;
 
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement | null;
@@ -184,7 +186,7 @@ function LegacyFAQBlock({ blockId, items }: { blockId: string; items: { q: strin
   );
 }
 
-function LegacyRenderer({ blocks }: { blocks: ContentBlock[] }) {
+function LegacyRenderer({ blocks, software }: { blocks: ContentBlock[]; software?: ArticleSoftware | null }) {
   return (
     <>
       {blocks.map((block) => {
@@ -252,7 +254,7 @@ function LegacyRenderer({ blocks }: { blocks: ContentBlock[] }) {
             return block.html?.trim() ? (
               <section key={block.id} className="py-8 md:py-12">
                 <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
-                  <BlogHtmlBody html={block.html} />
+                  <BlogHtmlBody html={block.html} software={software} />
                 </div>
               </section>
             ) : null;
@@ -264,11 +266,17 @@ function LegacyRenderer({ blocks }: { blocks: ContentBlock[] }) {
   );
 }
 
-export default function BlogContentRenderer({ content }: { content: BlogContent }) {
+export default function BlogContentRenderer({
+  content,
+  software,
+}: {
+  content: BlogContent;
+  software?: ArticleSoftware | null;
+}) {
   if (!content.length) return null;
 
   if (isLegacyContent(content)) {
-    return <LegacyRenderer blocks={content} />;
+    return <LegacyRenderer blocks={content} software={software} />;
   }
 
   return <>{content.map(renderSection)}</>;
